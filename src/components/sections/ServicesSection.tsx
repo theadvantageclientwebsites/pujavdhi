@@ -24,11 +24,11 @@ export default function ServicesSection() {
           </div>
         </AnimateOnScroll>
 
-        {/* Cards — each staggered */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Cards — horizontal stack with alternating sides */}
+        <div className="flex flex-col gap-6">
           {displayed.map((service, i) => (
             <AnimateOnScroll key={service.id} variant="fade-up" delay={i * 80}>
-              <ServiceCard service={service} />
+              <ServiceCard service={service} index={i} />
             </AnimateOnScroll>
           ))}
         </div>

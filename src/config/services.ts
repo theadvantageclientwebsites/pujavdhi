@@ -1,33 +1,46 @@
+export type BenefitItem = {
+  icon: string; // react-icons name string — rendered in the card
+  label: string;
+};
+
 export type PujaService = {
   id: number;
   slug: string;
+  eyebrow: string;       // e.g. "FOR NEW BEGINNINGS"
   title: string;
   deity: string;
   description: string;
   benefits: string[];
+  benefitChips: BenefitItem[]; // 3 icon+label chips shown in card
   whenToPerform: string;
   ceremonyInvolves: string;
   pujasamagri: string;
-  image: string; // path under /services/
   mantras: string;
+  image: string;
 };
 
 export const PUJA_SERVICES: PujaService[] = [
   {
     id: 1,
     slug: "ganesh-puja",
+    eyebrow: "For New Beginnings",
     title: "Ganesh Puja",
     deity: "Lord Ganesha",
     description:
-      "Traditionally performed to honour Lord Ganesha, the deity invoked before auspicious beginnings and associated with removing obstacles.",
+      "Invoke Vighnaharta's blessings for a smooth start, wisdom and success in all your endeavors.",
     benefits: [
       "Removal of obstacles and delays",
       "Invoked for wisdom, clarity and auspicious beginnings",
       "Ideal before new ventures, ceremonies and milestones",
       "Creates a devotional atmosphere of peace and positivity",
     ],
+    benefitChips: [
+      { icon: "RiShieldLine",   label: "Removes Obstacles"   },
+      { icon: "RiMentalHealthLine", label: "Brings Wisdom"   },
+      { icon: "RiSunLine",      label: "Supports New Beginnings" },
+    ],
     whenToPerform:
-      "New business or venture, housewarming, weddings, birthdays, Ganesh Chaturthi and other auspicious occasions.",
+      "New ventures, home entry, career growth, important beginnings",
     ceremonyInvolves:
       "Sankalp, Ganesh invocation, kalash and Ganapati worship, offerings of flowers and durva, sweets, mantra recitation, aarti and prasad.",
     pujasamagri:
@@ -38,28 +51,35 @@ export const PUJA_SERVICES: PujaService[] = [
   {
     id: 2,
     slug: "rudra-abhishek",
+    eyebrow: "For Purification & Peace",
     title: "Rudra Abhishek",
     deity: "Lord Shiva",
     description:
-      "A sacred Shiva worship in which the Shiva Lingam is ceremonially bathed while Vedic and devotional mantras are recited.",
+      "A sacred Shiva worship in which the Shiva Lingam is ceremonially bathed while Vedic mantras are recited.",
     benefits: [
       "Associated with purification and inner peace",
       "Seek Lord Shiva's blessings and protection",
       "Undertaken during difficult or transitional periods",
       "Encourages prayer, reflection and spiritual calm",
     ],
+    benefitChips: [
+      { icon: "RiDropLine",      label: "Purification"        },
+      { icon: "RiShieldCheckLine", label: "Divine Protection" },
+      { icon: "RiHeartLine",     label: "Inner Peace"         },
+    ],
     whenToPerform:
-      "Especially Mondays, Pradosh, Shravan and other auspicious Shiva occasions, or according to family tradition.",
+      "Mondays, Pradosh, Shravan, transitional life periods",
     ceremonyInvolves:
       "Sankalp, Shiva invocation, abhishek with water and customary offerings, Rudra mantras, bilva leaves, flowers, aarti and prasad.",
     pujasamagri:
       "Water, milk, curd, honey, ghee, sugar, bilva leaves, flowers, sandalwood, fruits and customary offerings.",
-    mantras: "Sri Rudram/Namakam-Chamakam and Maha Mrityunjaya Mantra as appropriate.",
+    mantras: "Sri Rudram/Namakam-Chamakam and Maha Mrityunjaya Mantra.",
     image: "/vedic_puja/rudra_abhishek.webp",
   },
   {
     id: 3,
     slug: "satyanarayan-katha",
+    eyebrow: "For Family Wellbeing",
     title: "Satyanarayan Vrat Katha",
     deity: "Lord Vishnu",
     description:
@@ -70,18 +90,24 @@ export const PUJA_SERVICES: PujaService[] = [
       "Performed for auspicious beginnings and milestones",
       "Encourages devotion, truthfulness and charitable giving",
     ],
+    benefitChips: [
+      { icon: "RiGroupLine",    label: "Family Harmony"      },
+      { icon: "RiHeartLine",    label: "Divine Grace"        },
+      { icon: "RiStarLine",     label: "Auspicious Blessings"},
+    ],
     whenToPerform:
-      "Auspicious dates, full moon days, after an achievement, housewarming or for important family occasions.",
+      "Full moon days, housewarming, achievements, family milestones",
     ceremonyInvolves:
-      "Sankalp, Ganesh and kalash worship, Satyanarayan puja, recitation of the Katha, offerings, aarti and distribution of prasad.",
+      "Sankalp, Ganesh and kalash worship, Satyanarayan puja, Katha, aarti and prasad.",
     pujasamagri:
-      "Panchamrit ingredients, fruits, flowers, tulsi, sweets, wheat/rava for prasad, incense, diya and customary materials.",
-    mantras: "Vishnu/Satyanarayan mantras and devotional prayers according to family tradition.",
+      "Panchamrit, fruits, flowers, tulsi, sweets, wheat/rava, incense, diya.",
+    mantras: "Vishnu/Satyanarayan mantras and devotional prayers.",
     image: "/vedic_puja/Satyanarayan_Vrat_Katha.webp",
   },
   {
     id: 4,
     slug: "maha-mrityunjaya-jaap",
+    eyebrow: "For Health & Protection",
     title: "Maha Mrityunjaya Jaap",
     deity: "Lord Shiva",
     description:
@@ -92,62 +118,80 @@ export const PUJA_SERVICES: PujaService[] = [
       "Encourages prayer, calmness and devotion",
       "Often performed for personal or family wellbeing",
     ],
+    benefitChips: [
+      { icon: "RiHeartPulseLine", label: "Better Health"      },
+      { icon: "RiShieldLine",     label: "Divine Protection"  },
+      { icon: "RiLeafLine",       label: "Brings Peace"       },
+    ],
     whenToPerform:
-      "During difficult periods, for personal or family prayer, before or after significant life events.",
+      "Difficult periods, illness, life transitions, personal prayer",
     ceremonyInvolves:
-      "Sankalp, Shiva invocation, prescribed mantra repetitions, Shiva puja/abhishek where included, offerings, aarti and prasad.",
+      "Sankalp, Shiva invocation, prescribed mantra repetitions, Shiva puja/abhishek, aarti and prasad.",
     pujasamagri:
-      "Shiva puja items, water, milk, bilva leaves, flowers, incense, diya, fruits and customary offerings.",
+      "Shiva puja items, water, milk, bilva leaves, flowers, incense, diya, fruits.",
     mantras: "Om Tryambakam Yajamahe... with the chosen jaap count.",
     image: "/vedic_puja/Maha_Mrityunjaya_Jaap_Puja.webp",
   },
   {
     id: 5,
     slug: "manglik-dosh-nivaran",
+    eyebrow: "For Relationship Harmony",
     title: "Manglik Dosh Nivaran",
     deity: "Mangal / Lord Shiva",
     description:
-      "A traditional astrological-religious ceremony for harmony in relationships and seeking blessings in connection with Mangal considerations.",
+      "A traditional astrological-religious ceremony for harmony in relationships and seeking blessings for Mangal considerations.",
     benefits: [
       "Seek harmony and auspiciousness in relationships",
       "Undertaken for Mangal considerations in a horoscope",
       "Prayers for stability, courage and balanced energy",
       "Included in pre-marriage religious observances",
     ],
+    benefitChips: [
+      { icon: "RiHeartLine",       label: "Relationship Harmony" },
+      { icon: "RiStarLine",        label: "Auspiciousness"       },
+      { icon: "RiShieldCheckLine", label: "Balanced Energy"      },
+    ],
     whenToPerform:
-      "Before marriage or when recommended following a horoscope assessment; timing may depend on the individual's chart.",
+      "Before marriage, horoscope-based recommendation",
     ceremonyInvolves:
-      "Sankalp, Ganesh worship, Mangal-related mantra recitation, kalash and deity worship, havan where included, offerings, aarti and prasad.",
+      "Sankalp, Ganesh worship, Mangal mantra recitation, kalash puja, havan, aarti and prasad.",
     pujasamagri:
-      "Red flowers, red cloth, kumkum, grains, fruits, sweets, ghee, havan samagri and customary materials.",
-    mantras: "Mangal/Angaraka mantras and Shiva prayers as prescribed.",
+      "Red flowers, red cloth, kumkum, grains, fruits, sweets, ghee, havan samagri.",
+    mantras: "Mangal/Angaraka mantras and Shiva prayers.",
     image: "/vedic_puja/Manglik_Dosh_Nivaran_Puja.webp",
   },
   {
     id: 6,
     slug: "kaal-sarp-dosh-nivaran",
+    eyebrow: "For Spiritual Reassurance",
     title: "Kaal Sarp Dosh Nivaran",
     deity: "Lord Shiva & Naga Devatas",
     description:
-      "A traditional remedial ritual for spiritual reassurance when a particular planetary combination is interpreted as Kaal Sarp Dosha.",
+      "A traditional remedial ritual for spiritual reassurance when a planetary combination is interpreted as Kaal Sarp Dosha.",
     benefits: [
       "Undertaken for spiritual reassurance and peace",
       "Seek relief from perceived obstacles or delays",
       "Associated with worship of Shiva and Naga Devatas",
       "Encourages prayer, discipline and positive intention",
     ],
+    benefitChips: [
+      { icon: "RiMindMap",         label: "Removes Dosha"     },
+      { icon: "RiShieldLine",      label: "Spiritual Peace"   },
+      { icon: "RiLeafLine",        label: "Positive Intention"},
+    ],
     whenToPerform:
-      "Usually after an astrologer's horoscope assessment, with timing selected according to the relevant tradition and muhurat.",
+      "After astrologer's horoscope assessment, auspicious muhurat",
     ceremonyInvolves:
-      "Sankalp, Ganesh puja, Shiva/Naga worship, mantra jaap, offerings and where included, homa/havan, aarti and prasad.",
+      "Sankalp, Ganesh puja, Shiva/Naga worship, mantra jaap, homa/havan, aarti and prasad.",
     pujasamagri:
-      "Flowers, milk/water for abhishek, fruits, sweets, sesame, grains, incense, diya and havan materials.",
-    mantras: "Shiva, Naga and planetary mantras according to the prescribed ritual.",
+      "Flowers, milk/water, fruits, sweets, sesame, grains, incense, diya, havan materials.",
+    mantras: "Shiva, Naga and planetary mantras.",
     image: "/vedic_puja/Kaal_Sarp_Dosh_Nivaran_Puja.webp",
   },
   {
     id: 7,
     slug: "baglamukhi-mata-puja",
+    eyebrow: "For Protection & Courage",
     title: "Baglamukhi Mata Puja",
     deity: "Maa Baglamukhi",
     description:
@@ -158,18 +202,24 @@ export const PUJA_SERVICES: PujaService[] = [
       "Seek clarity, confidence and control over speech",
       "Focused devotional and mantra practice",
     ],
+    benefitChips: [
+      { icon: "RiShieldCheckLine", label: "Protection"        },
+      { icon: "RiVoiceprintLine",  label: "Focused Speech"    },
+      { icon: "RiFireLine",        label: "Courage"           },
+    ],
     whenToPerform:
-      "When advised by a qualified priest or within an established spiritual tradition, particularly for specific devotional or astrological purposes.",
+      "Periods of conflict, adversity, or spiritual guidance",
     ceremonyInvolves:
-      "Sankalp, deity invocation, yantra/mantra worship where appropriate, offerings, prescribed mantra jaap, havan if included, aarti and prasad.",
+      "Sankalp, deity invocation, yantra/mantra worship, offerings, mantra jaap, havan, aarti and prasad.",
     pujasamagri:
-      "Yellow flowers and cloth, turmeric, sweets, fruits, incense, diya and prescribed ritual materials.",
-    mantras: "Baglamukhi mantras as prescribed by the priest's tradition.",
+      "Yellow flowers and cloth, turmeric, sweets, fruits, incense, diya.",
+    mantras: "Baglamukhi mantras as prescribed by the priest.",
     image: "/vedic_puja/Baglamukhi_Mata_Puja.webp",
   },
   {
     id: 8,
     slug: "navgrah-shanti-puja",
+    eyebrow: "For Planetary Harmony",
     title: "Navgrah Shanti Puja",
     deity: "The Nine Grahas",
     description:
@@ -180,40 +230,52 @@ export const PUJA_SERVICES: PujaService[] = [
       "Seeking stability across family, work and personal life",
       "Structured prayer, mantra and devotional reflection",
     ],
+    benefitChips: [
+      { icon: "RiMoonLine",     label: "Planetary Harmony"   },
+      { icon: "RiSunLine",      label: "Life Stability"      },
+      { icon: "RiStarLine",     label: "Auspiciousness"      },
+    ],
     whenToPerform:
-      "Following horoscope assessment, during important life transitions, or at an auspicious time selected according to tradition.",
+      "Horoscope assessment, life transitions, auspicious dates",
     ceremonyInvolves:
-      "Sankalp, Ganesh puja, kalash installation, worship of the nine grahas, prescribed mantra jaap, offerings, havan where included, aarti and prasad.",
+      "Sankalp, Ganesh puja, kalash installation, nine graha worship, mantra jaap, havan, aarti and prasad.",
     pujasamagri:
-      "Nine graha-related offerings, flowers, grains, fruits, cloth, incense, diya, ghee and havan materials.",
-    mantras: "Individual Navagraha mantras, Surya and other planetary prayers as prescribed.",
+      "Nine graha offerings, flowers, grains, fruits, cloth, incense, diya, ghee, havan materials.",
+    mantras: "Individual Navagraha mantras and Surya prayers.",
     image: "/vedic_puja/Navgrah_Shanti_Puja.webp",
   },
   {
     id: 9,
     slug: "pitra-dosh-nivaran",
+    eyebrow: "For Ancestral Blessings",
     title: "Pitra Dosh Nivaran",
     deity: "Pitru Devatas",
     description:
-      "A traditional ancestral remembrance and remedial ceremony to honour ancestors and seek peace and blessings for the family.",
+      "A traditional ancestral remembrance ceremony to honour ancestors and seek peace and blessings for the family.",
     benefits: [
       "Honour and remember ancestors",
       "Seek peace and blessings for the family",
       "Performed for Pitra-related astrological considerations",
       "Encourages gratitude, remembrance and charity",
     ],
+    benefitChips: [
+      { icon: "RiUserHeartLine", label: "Ancestral Peace"    },
+      { icon: "RiHeartLine",     label: "Family Blessings"   },
+      { icon: "RiHandHeartLine", label: "Gratitude & Charity"},
+    ],
     whenToPerform:
-      "Often associated with Pitru Paksha, Amavasya or dates advised by a priest according to family tradition.",
+      "Pitru Paksha, Amavasya, priest-advised dates",
     ceremonyInvolves:
-      "Sankalp, ancestral invocation, tarpan/pind offerings, mantra recitation, Vishnu or Shiva worship, charity/food offerings, aarti and prasad.",
+      "Sankalp, ancestral invocation, tarpan/pind offerings, mantra recitation, Vishnu or Shiva worship, aarti and prasad.",
     pujasamagri:
-      "Black sesame, water, rice, kusha grass, flowers, fruits, food offerings and priest-prescribed materials.",
-    mantras: "Pitru prayers and Vishnu/Shiva mantras according to the prescribed ceremony.",
+      "Black sesame, water, rice, kusha grass, flowers, fruits, food offerings.",
+    mantras: "Pitru prayers and Vishnu/Shiva mantras.",
     image: "/vedic_puja/Picture8.jpg",
   },
   {
     id: 10,
     slug: "shani-sade-sati-jaap",
+    eyebrow: "For Patience & Strength",
     title: "Shani Sade Sati Jaap",
     deity: "Lord Shani",
     description:
@@ -224,13 +286,18 @@ export const PUJA_SERVICES: PujaService[] = [
       "Performed as horoscope-based remedial practice",
       "Encourages devotion, humility and reflection",
     ],
+    benefitChips: [
+      { icon: "RiMedalLine",    label: "Patience & Discipline" },
+      { icon: "RiShieldLine",   label: "Spiritual Strength"    },
+      { icon: "RiLeafLine",     label: "Inner Reflection"      },
+    ],
     whenToPerform:
-      "During Sade Sati or other Shani-related periods, particularly after horoscope assessment.",
+      "During Sade Sati or Shani-related periods, after horoscope assessment",
     ceremonyInvolves:
-      "Sankalp, Shani Dev worship, oil offering where customary, prescribed mantra jaap, prayers, charity/daan where appropriate, aarti and prasad.",
+      "Sankalp, Shani Dev worship, oil offering, mantra jaap, prayers, charity/daan, aarti and prasad.",
     pujasamagri:
-      "Black sesame, sesame oil, black cloth where customary, flowers, fruits, diya and prescribed materials.",
-    mantras: "Shani mantra and related prayers according to the priest's tradition.",
+      "Black sesame, sesame oil, black cloth, flowers, fruits, diya.",
+    mantras: "Shani mantra and related prayers.",
     image: "/vedic_puja/sani_puja.jpg",
   },
 ];

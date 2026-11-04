@@ -23,11 +23,11 @@ export default function AllServicesSection() {
           </div>
         </AnimateOnScroll>
 
-        {/* All 10 cards — same grid, same card, same stagger */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* All 10 cards — alternating image left/right */}
+        <div className="flex flex-col gap-6">
           {PUJA_SERVICES.map((service, i) => (
             <AnimateOnScroll key={service.id} variant="fade-up" delay={(i % 3) * 80}>
-              <ServiceCard service={service} />
+              <ServiceCard service={service} index={i} />
             </AnimateOnScroll>
           ))}
         </div>
