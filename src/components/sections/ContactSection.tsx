@@ -17,9 +17,9 @@ const CONTACT_ITEMS = [
   {
     icon: <RiPhoneLine />,
     label: "Phone",
-    value: "+1 435 345 6645",
+    value: "+44 7864 055475",
     sub: "Mon–Sat: 9:00 AM – 8:00 PM",
-    href: "tel:+14353456645",
+    href: "tel:+447864055475",
   },
   {
     icon: <RiMailLine />,
@@ -38,9 +38,9 @@ const CONTACT_ITEMS = [
   {
     icon: <RiWhatsappLine />,
     label: "WhatsApp",
-    value: "+1 435 345 6645",
+    value: "+44 7864 055475",
     sub: "Mon–Sat: 9:00 AM – 8:00 PM",
-    href: "https://wa.me/14353456645",
+    href: "https://wa.me/447864055475",
   },
 ];
 

@@ -134,10 +134,10 @@ export default function Footer() {
               <li className="flex items-center gap-3">
                 <RiPhoneLine className="text-[#FF6A00] text-[17px] flex-shrink-0" />
                 <a
-                  href="tel:+911234567890"
+                  href="tel:+447864055475"
                   className="text-[13px] font-medium text-[#a0a0a0] hover:text-[#FF6A00] transition-colors duration-200"
                 >
-                  +91 12345 67890
+                  +44 7864 055475
                 </a>
               </li>
               <li className="flex items-center gap-3">

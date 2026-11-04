@@ -20,7 +20,7 @@ const BOOKING_DETAIL_POINTS = [
 
 export default function RefundDetailsSection() {
   return (
-    <section className="w-full py-16 lg:py-2" aria-label="Refund Policy Details">
+    <section className="w-full bg-white py-16 lg:py-2" aria-label="Refund Policy Details">
       <div className="mx-auto max-w-7xl px-6 lg:px-16 flex flex-col gap-6">
 
         {/* ── Row 1: Cards 1 & 2 ── */}
