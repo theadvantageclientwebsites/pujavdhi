@@ -61,7 +61,7 @@ export default function DropdownMenu({ item }: DropdownMenuProps) {
         <div
           className="
             absolute top-[calc(100%+14px)] right-0 z-50
-            min-w-[180px] rounded-md border border-[#e8e0d5]
+            min-w-[260px] rounded-md border border-[#e8e0d5]
             bg-white shadow-lg
             animate-in fade-in slide-in-from-top-2 duration-150
           "

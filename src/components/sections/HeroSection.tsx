@@ -27,7 +27,6 @@ export const HERO_STATS: StatItem[] = [
 
 const FEATURES = [
   "Experienced & Verified Pandits",
-  "Experienced & Verified Pandits",
   "Convenient Online Booking",
 ];
 
@@ -88,13 +87,64 @@ export default function HeroSection() {
 
             {/* RIGHT image */}
             <AnimateOnScroll variant="fade-left" delay={100} className="flex-shrink-0 flex items-center justify-center lg:w-[48%] relative z-20">
-              <Image
-                src="/home/home_hero_section.webp"
-                alt="Family performing Vedic puja"
-                width={420} height={380} priority
-                sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 420px"
-                className="w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[420px] h-auto object-contain drop-shadow-xl"
-              />
+              <div className="relative w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[460px]" style={{ aspectRatio: "1 / 1.05" }}>
+
+                {/* ── Outer decorative ring (dashed SVG circle) ── */}
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
+                  <svg viewBox="0 0 400 400" className="w-full h-full opacity-20" fill="none">
+                    <circle cx="200" cy="200" r="192" stroke="#FF6A00" strokeWidth="1.5" strokeDasharray="6 7" />
+                    <circle cx="200" cy="200" r="170" stroke="#FF6A00" strokeWidth="0.8" strokeDasharray="3 9" />
+                  </svg>
+                </div>
+
+                {/* ── Main image — clipped into a soft irregular shape ── */}
+                <div
+                  className="absolute inset-[8%] overflow-hidden shadow-2xl"
+                  style={{ borderRadius: "42% 58% 55% 45% / 48% 44% 56% 52%", border: "3px solid rgba(255,106,0,0.2)" }}
+                >
+                  <Image
+                    src="/home/home_hero_section.webp"
+                    alt="Family performing Vedic puja online"
+                    fill priority
+                    sizes="(max-width: 640px) 300px, (max-width: 1024px) 380px, 460px"
+                    className="object-fill object-center scale-100"
+                  />
+                  {/* inner vignette */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2D1A0E]/30 via-transparent to-transparent pointer-events-none" />
+                </div>
+
+                {/* ── Floating card — top left ── */}
+                <div className="absolute top-[8%] -left-4 z-30 bg-white rounded-xl shadow-lg px-3 py-2.5 flex items-center gap-2.5 border border-[#F0E8DF]">
+                  <span className="w-7 h-7 rounded-lg bg-[#FFF0E6] flex items-center justify-center text-[#FF6A00] text-[14px] flex-shrink-0">🕉️</span>
+                  <div className="leading-tight">
+                    <p className="text-[10px] font-bold text-[#FF6A00] uppercase tracking-wide">Vedic</p>
+                    <p className="text-[12px] font-bold text-[#1a1a1a]">Rituals</p>
+                  </div>
+                </div>
+
+                {/* ── Floating card — bottom right ── */}
+                <div className="absolute bottom-[10%] -right-4 z-30 bg-white rounded-xl shadow-lg px-3 py-2.5 flex items-center gap-2.5 border border-[#F0E8DF]">
+                  <span className="w-7 h-7 rounded-lg bg-[#FFF0E6] flex items-center justify-center text-[#FF6A00] text-[15px] flex-shrink-0">🪔</span>
+                  <div className="leading-tight">
+                    <p className="text-[10px] font-bold text-[#FF6A00] uppercase tracking-wide">1000+</p>
+                    <p className="text-[12px] font-bold text-[#1a1a1a]">Pujas Done</p>
+                  </div>
+                </div>
+
+                {/* ── Pulsing orange dot — top right ── */}
+                <div className="absolute top-[14%] right-[8%] z-30" aria-hidden="true">
+                  <span className="relative flex h-4 w-4">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6A00] opacity-50" />
+                    <span className="relative inline-flex rounded-full h-4 w-4 bg-[#FF6A00]" />
+                  </span>
+                </div>
+
+                {/* ── Small Om badge — bottom left ── */}
+                <div className="absolute bottom-[12%] left-[4%] z-30 w-11 h-11 rounded-full bg-[#FF6A00] border-[2px] border-white shadow-md flex items-center justify-center" aria-hidden="true">
+                  <Image src="/om_icon.png" alt="Om" width={22} height={22} className="object-contain brightness-[100] invert" />
+                </div>
+
+              </div>
             </AnimateOnScroll>
 
           </div>

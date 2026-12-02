@@ -16,7 +16,7 @@ export default function AboutSection() {
         <div className="flex flex-col items-center gap-12 lg:flex-row lg:items-center lg:gap-20">
 
           {/* LEFT image */}
-          <AnimateOnScroll variant="fade-right" className="relative flex-shrink-0 w-full max-w-[340px] lg:max-w-[400px]">
+          <AnimateOnScroll variant="fade-right" className="relative flex-shrink-0 w-full max-w-[340px] lg:max-w-[500px]">
             <div className="overflow-hidden w-full" style={{ borderRadius: "180px 180px 16px 16px" }}>
               <Image src="/home/home_about_us.webp" alt="Golden diya lamp with rose petals" width={400} height={480} className="w-full h-auto object-cover" priority />
             </div>

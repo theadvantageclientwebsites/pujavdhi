@@ -19,11 +19,16 @@ const QUICK_LINKS = [
 ];
 
 const SERVICES_LINKS = [
-  { label: "Ganesh Puja",            href: "/puja-services/ganesh-puja"           },
-  { label: "Rudra Abhishek",         href: "/puja-services/rudra-abhishek"        },
-  { label: "Satyanarayan Katha",     href: "/puja-services/satyanarayan-katha"    },
-  { label: "Navgrah Shanti Puja",    href: "/puja-services/navgrah-shanti-puja"   },
-  { label: "Kaal Sarp Dosh Nivaran", href: "/puja-services/kaal-sarp-dosh-nivaran"},
+  { label: "Ganesh Puja",                href: "/puja-services/vedic-puja/ganesh-puja"            },
+  { label: "Rudrabhishek Puja",          href: "/puja-services/vedic-puja/rudra-abhishek"         },
+  { label: "Satyanarayan Vrat Katha",    href: "/puja-services/vedic-puja/satyanarayan-katha"     },
+  { label: "Maha Mrityunjaya Jaap",      href: "/puja-services/vedic-puja/maha-mrityunjaya-jaap"  },
+  { label: "Manglik Dosh Nivaran",       href: "/puja-services/vedic-puja/manglik-dosh-nivaran"   },
+  { label: "Kaal Sarp Dosh Shanti",      href: "/puja-services/vedic-puja/kaal-sarp-dosh-nivaran" },
+  { label: "Baglamukhi Mata Puja",       href: "/puja-services/vedic-puja/baglamukhi-mata-puja"   },
+  { label: "Navgrah Shanti Puja",        href: "/puja-services/vedic-puja/navgrah-shanti-puja"    },
+  { label: "Pitru Dosh Shanti Puja",     href: "/puja-services/vedic-puja/pitra-dosh-nivaran"     },
+  { label: "Shani Sade Sati Mantra Jaap",href: "/puja-services/vedic-puja/shani-sade-sati-jaap"  },
 ];
 
 const SOCIAL = [
@@ -164,10 +169,10 @@ export default function Footer() {
           © 2026 Pujavdhi. All rights reserved.
         </p>
         <div className="flex items-center gap-5">
-          <Link href="/privacy-policy" className="text-[12px] text-[#666] hover:text-[#FF6A00] transition-colors duration-200">
+          <Link href="/about" className="text-[12px] text-[#666] hover:text-[#FF6A00] transition-colors duration-200">
             Privacy Policy
           </Link>
-          <Link href="/terms" className="text-[12px] text-[#666] hover:text-[#FF6A00] transition-colors duration-200">
+          <Link href="/about" className="text-[12px] text-[#666] hover:text-[#FF6A00] transition-colors duration-200">
             Terms of Service
           </Link>
         </div>
