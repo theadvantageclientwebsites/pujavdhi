@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   partialPrefetching: true,
+  cacheComponents: true,
   images: {
     minimumCacheTTL: 0,
   },
