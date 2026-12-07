@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { Suspense, useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
@@ -10,14 +10,14 @@ type DropdownMenuProps = {
   item: NavItem;
 };
 
-export default function DropdownMenu({ item }: DropdownMenuProps) {
+function DropdownMenuInner({ item }: DropdownMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
 
   const isActive =
     pathname === item.href ||
-    item.children?.some((child) => pathname === child.href);
+    (item.children?.some((child) => pathname === child.href) ?? false);
 
   // Close on outside click
   useEffect(() => {
@@ -57,7 +57,7 @@ export default function DropdownMenu({ item }: DropdownMenuProps) {
         />
       </button>
 
-      {isOpen && (
+      {isOpen && Array.isArray(item.children) && item.children.length > 0 && (
         <div
           className="
             absolute top-[calc(100%+14px)] right-0 z-50
@@ -68,10 +68,10 @@ export default function DropdownMenu({ item }: DropdownMenuProps) {
           role="menu"
         >
           <ul className="py-2">
-            {item.children?.map((child) => (
+            {item.children.map((child) => (
               <li key={child.href} role="none">
                 <Link
-                  href={child.href}
+                  href={child.href ?? "/"}
                   role="menuitem"
                   className={`
                     block px-5 py-3 text-[14px] font-medium text-[#1a1a1a]
@@ -88,5 +88,21 @@ export default function DropdownMenu({ item }: DropdownMenuProps) {
         </div>
       )}
     </div>
+  );
+}
+
+export default function DropdownMenu({ item }: DropdownMenuProps) {
+  return (
+    <Suspense fallback={
+      <button
+        type="button"
+        className="flex items-center gap-1 text-[15px] font-medium text-[#1a1a1a]"
+      >
+        {item.label}
+        <ChevronDown size={15} />
+      </button>
+    }>
+      <DropdownMenuInner item={item} />
+    </Suspense>
   );
 }

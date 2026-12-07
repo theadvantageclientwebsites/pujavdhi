@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type NavItem } from "@/config/navigation";
@@ -10,7 +11,7 @@ type NavLinkProps = {
   onClick?: () => void;
 };
 
-export default function NavLink({ item, className = "", onClick }: NavLinkProps) {
+function NavLinkInner({ item, className = "", onClick }: NavLinkProps) {
   const pathname = usePathname();
   const isActive = pathname === item.href;
 
@@ -30,5 +31,17 @@ export default function NavLink({ item, className = "", onClick }: NavLinkProps)
     >
       {item.label}
     </Link>
+  );
+}
+
+export default function NavLink(props: NavLinkProps) {
+  return (
+    <Suspense fallback={
+      <span className={`text-[15px] font-medium text-[#1a1a1a] ${props.className ?? ""}`}>
+        {props.item.label}
+      </span>
+    }>
+      <NavLinkInner {...props} />
+    </Suspense>
   );
 }

@@ -1,12 +1,23 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    minimumCacheTTL: 0, // disable image cache in dev so replaced images reflect immediately
+    minimumCacheTTL: 0,
   },
+
+  // Proxy /api/backend/* → https://pujavadhi-backend.onrender.com/*
+  // This avoids CORS because the request goes server→server, not browser→backend
+  async rewrites() {
+    return [
+      {
+        source: "/api/backend/:path*",
+        destination: "https://pujavadhi-backend.onrender.com/:path*",
+      },
+    ];
+  },
+
   turbopack: {
     rules: {
       "*.css": {

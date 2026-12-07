@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, X, Menu } from "lucide-react";
 import { NAV_ITEMS } from "@/config/navigation";
 
-export default function MobileMenu() {
+function MobileMenuInner() {
   const [isOpen, setIsOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
 
   const close = () => {
     setIsOpen(false);
@@ -58,7 +58,7 @@ export default function MobileMenu() {
 
             <ul className="flex flex-col py-2 overflow-y-auto flex-1">
               {NAV_ITEMS.map((item) =>
-                item.children ? (
+                item.children && item.children.length > 0 ? (
                   <li key={item.href}>
                     <button
                       type="button"
@@ -71,7 +71,7 @@ export default function MobileMenu() {
                         w-full flex items-center justify-between px-5 py-3.5
                         text-[15px] font-medium text-[#1a1a1a] hover:bg-[#FFF0E6] hover:text-[#FF6A00]
                         transition-colors duration-150
-                        ${item.children?.some((c) => pathname === c.href) ? "text-[#FF6A00]" : ""}
+                        ${item.children.some((c) => pathname === c.href) ? "text-[#FF6A00]" : ""}
                       `}
                     >
                       {item.label}
@@ -85,7 +85,7 @@ export default function MobileMenu() {
                         {item.children.map((child) => (
                           <li key={child.href}>
                             <Link
-                              href={child.href}
+                              href={child.href ?? "/"}
                               onClick={close}
                               className={`
                                 block pl-8 pr-5 py-3 text-[14px] font-medium
@@ -103,7 +103,7 @@ export default function MobileMenu() {
                 ) : (
                   <li key={item.href}>
                     <Link
-                      href={item.href}
+                      href={item.href ?? "/"}
                       onClick={close}
                       className={`
                         block px-5 py-3.5 text-[15px] font-medium text-[#1a1a1a]
@@ -121,5 +121,21 @@ export default function MobileMenu() {
         </>
       )}
     </div>
+  );
+}
+
+export default function MobileMenu() {
+  return (
+    <Suspense fallback={
+      <button
+        type="button"
+        aria-label="Open menu"
+        className="md:hidden text-[#1a1a1a] p-1"
+      >
+        <Menu size={22} />
+      </button>
+    }>
+      <MobileMenuInner />
+    </Suspense>
   );
 }

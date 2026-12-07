@@ -17,6 +17,8 @@ export type PujaService = {
   pujasamagri: string;
   mantras: string;
   image: string;
+  /** Price in paise (INR smallest unit). 100 paise = ₹1. Stripe minimum is ₹50 = 5000 paise. */
+  amount: number;
 };
 
 export const PUJA_SERVICES: PujaService[] = [
@@ -51,6 +53,7 @@ export const PUJA_SERVICES: PujaService[] = [
     mantras:
       "Om Gam Ganapataye Namah — Ganapati Atharvashirsha recitation included.",
     image: "/vedic_puja/ganesh_puja.webp",
+    amount: 5000,
   },
 
   // ─── 2. RUDRABHISHEK PUJA ─────────────────────────────────────
@@ -83,6 +86,7 @@ export const PUJA_SERVICES: PujaService[] = [
     mantras:
       "Sri Rudram (Namakam-Chamakam) and Maha Mrityunjaya Mantra — recited with prescribed counts.",
     image: "/vedic_puja/rudra_abhishek.webp",
+    amount: 5000,
   },
 
   // ─── 3. SATYANARAYAN VRAT KATHA ───────────────────────────────
@@ -115,6 +119,7 @@ export const PUJA_SERVICES: PujaService[] = [
     mantras:
       "Vishnu Sahasranama, Satyanarayan mantras, and devotional prayers as per family tradition.",
     image: "/vedic_puja/Satyanarayan_Vrat_Katha.webp",
+    amount: 5000,
   },
 
   // ─── 4. MAHA MRITYUNJAYA JAAP ─────────────────────────────────
@@ -147,6 +152,7 @@ export const PUJA_SERVICES: PujaService[] = [
     mantras:
       "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam — recited with the chosen Jaap count.",
     image: "/vedic_puja/Maha_Mrityunjaya_Jaap_Puja.webp",
+    amount: 5000,
   },
 
   // ─── 5. MANGLIK DOSH NIVARAN ──────────────────────────────────
@@ -179,6 +185,7 @@ export const PUJA_SERVICES: PujaService[] = [
     mantras:
       "Mangal/Angaraka mantras and Shiva prayers as prescribed by the conducting priest.",
     image: "/vedic_puja/Manglik_Dosh_Nivaran_Puja.webp",
+    amount: 5000,
   },
 
   // ─── 6. KAAL SARP DOSH SHANTI ─────────────────────────────────
@@ -211,6 +218,7 @@ export const PUJA_SERVICES: PujaService[] = [
     mantras:
       "Shiva, Rahu-Ketu, and Naga mantras as prescribed by the conducting priest.",
     image: "/vedic_puja/Kaal_Sarp_Dosh_Nivaran_Puja.webp",
+    amount: 5000,
   },
 
   // ─── 7. BAGLAMUKHI PUJA ───────────────────────────────────────
@@ -243,6 +251,7 @@ export const PUJA_SERVICES: PujaService[] = [
     mantras:
       "Baglamukhi Beej mantra and related prayers — selected and taught as per the priest's tradition.",
     image: "/vedic_puja/Baglamukhi_Mata_Puja.webp",
+    amount: 5000,
   },
 
   // ─── 8. NAVGRAH SHANTI PUJA ───────────────────────────────────
@@ -275,6 +284,7 @@ export const PUJA_SERVICES: PujaService[] = [
     mantras:
       "Individual Navagraha mantras — Surya, Chandra, Mangal, Budha, Brihaspati, Shukra, Shani, Rahu, and Ketu beej mantras.",
     image: "/vedic_puja/Navgrah_Shanti_Puja.webp",
+    amount: 5000,
   },
 
   // ─── 9. PITRA DOSH SHANTI PUJA ────────────────────────────────
@@ -307,6 +317,7 @@ export const PUJA_SERVICES: PujaService[] = [
     mantras:
       "Pitru Sukta, Pitru Tarpan mantras, and Vishnu/Shiva prayers as prescribed by the ceremony.",
     image: "/vedic_puja/Picture8.jpg",
+    amount: 5000,
   },
 
   // ─── 10. SHANI SADE SATI MANTRA JAAP ─────────────────────────
@@ -339,6 +350,7 @@ export const PUJA_SERVICES: PujaService[] = [
     mantras:
       "Om Sham Shanaishcharaya Namah — recited with the prescribed Jaap count by the conducting priest.",
     image: "/vedic_puja/sani_puja.jpg",
+    amount: 5000,
   },
 
 ];
