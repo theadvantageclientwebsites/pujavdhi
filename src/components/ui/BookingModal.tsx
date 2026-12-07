@@ -297,7 +297,7 @@ export default function BookingModal({
                 <RiLoader4Line className="text-[#FF6A00] text-[28px] animate-spin" />
               </div>
               <p className="text-[15px] font-bold text-[#1a1a1a]">Connecting to server…</p>
-              <p className="text-[13px] text-[#4b5563]">Waking up our backend, just a moment.</p>
+              <p className="text-[13px] text-[#4b5563]">Just a moment.</p>
             </div>
           )}
 
