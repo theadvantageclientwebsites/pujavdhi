@@ -86,18 +86,48 @@ export default function HeroSection() {
             </div>
 
             {/* RIGHT image */}
-            <AnimateOnScroll variant="fade-left" delay={100} className="flex-shrink-0 flex items-center justify-center lg:w-[48%] relative z-20">
-              <div className="relative w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[460px]">
-                <Image
-                  src="/home/home_hero_section.webp"
-                  alt="Family performing Vedic puja online"
-                  width={460}
-                  height={500}
-                  priority
-                  unoptimized
-                  sizes="(max-width: 640px) 300px, (max-width: 1024px) 380px, 460px"
-                  className="w-full h-auto object-contain"
-                />
+            <AnimateOnScroll variant="fade-left" delay={100} className="flex-shrink-0 flex items-center justify-center lg:w-[46%] relative z-20">
+              <div className="relative w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[400px]">
+
+                {/* Offset shadow block */}
+                <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl bg-[#FF6A00]/15" />
+
+                {/* Main image card */}
+                <div className="relative rounded-2xl overflow-hidden border-2 border-[#FF6A00]/30 shadow-xl">
+                  <Image
+                    src="/home/home_hero_section.webp"
+                    alt="Family performing Vedic puja online"
+                    width={400}
+                    height={420}
+                    priority
+                    unoptimized
+                    className="w-full h-auto object-cover block"
+                  />
+                  {/* Bottom gradient overlay */}
+                  <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#1a0a00]/50 to-transparent pointer-events-none" />
+                  {/* Bottom label */}
+                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="w-7 h-7 rounded-full bg-[#FF6A00] flex items-center justify-center text-white text-[12px]">🕉️</span>
+                      <span className="text-white text-[12px] font-semibold tracking-wide drop-shadow">Authentic Vedic Rituals</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Top-right accent dot */}
+                <div className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FF6A00] border-2 border-white shadow" />
+                {/* Bottom-left accent dot */}
+                <div className="absolute -bottom-1 -left-1 w-3 h-3 rounded-full bg-[#FF6A00]/40" />
+
+                {/* Floating stat badge */}
+                <div className="absolute -top-4 -left-4 bg-white rounded-xl shadow-lg border border-[#F0E8DF] px-3 py-2.5 flex items-center gap-2.5">
+                  <span className="w-8 h-8 rounded-lg bg-[#FFF0E6] flex items-center justify-center text-[#FF6A00] text-[14px] flex-shrink-0">🪔</span>
+                  <div className="leading-tight">
+                    <p className="text-[10px] font-bold text-[#FF6A00] uppercase tracking-wide">1000+</p>
+                    <p className="text-[11px] font-bold text-[#1a1a1a]">Pujas Done</p>
+                  </div>
+                </div>
+
               </div>
             </AnimateOnScroll>
 
