@@ -16,8 +16,11 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
+// Returns undefined on SSR / first client render, then the real value after mount.
+// This prevents hydration mismatch caused by window.innerWidth differing between
+// server (unknown) and client (actual viewport).
 function useVisibleCount() {
-  const [count, setCount] = useState(3);
+  const [count, setCount] = useState<number | undefined>(undefined);
   useEffect(() => {
     const calc = () => {
       if (window.innerWidth < 640) setCount(1);
@@ -34,7 +37,8 @@ function useVisibleCount() {
 export default function TestimonialsSection() {
   const total = TESTIMONIALS.length;
   const visibleCount = useVisibleCount();
-  const maxIndex = total - visibleCount;
+  const resolvedCount = visibleCount ?? 3;
+  const maxIndex = total - resolvedCount;
 
   const [current, setCurrent] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -51,12 +55,12 @@ export default function TestimonialsSection() {
   useEffect(() => {
     startTimer();
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [maxIndex]);
 
   const pause = () => { if (intervalRef.current) clearInterval(intervalRef.current); };
   const resume = () => startTimer();
-  const cardWidthPct = 100 / visibleCount;
+  const cardWidthPct = 100 / resolvedCount;
 
   return (
     <section className="w-full bg-white py-16 lg:py-24 overflow-hidden" aria-label="Testimonials">
@@ -75,43 +79,49 @@ export default function TestimonialsSection() {
           </div>
         </AnimateOnScroll>
 
-        {/* Slider */}
+        {/* Slider — suppressed until after mount to avoid hydration mismatch */}
         <AnimateOnScroll variant="fade-up" delay={150}>
-          <div className="overflow-hidden" onMouseEnter={pause} onMouseLeave={resume}>
-            <div
-              className="flex"
-              style={{
-                transform: `translateX(-${current * cardWidthPct}%)`,
-                transition: "transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
-                willChange: "transform",
-              }}
-            >
-              {TESTIMONIALS.map((t) => (
-                <div key={t.id} className="flex-shrink-0 px-3" style={{ width: `${cardWidthPct}%` }}>
-                  <div className="flex flex-col justify-between h-full bg-[#FFF8F3] rounded-2xl p-6 border border-[#F5EBE0]">
-                    <div className="mb-4"><StarRating rating={t.rating} /></div>
-                    <p className="text-[14px] font-medium text-[#4b5563] leading-relaxed flex-1 mb-6">{t.review}</p>
-                    <div className="flex items-end justify-between">
-                      <p className="text-[15px] font-bold text-[#1a1a1a]">{t.name}</p>
-                      <span className="text-[#FF6A00]" style={{ fontSize: "52px", lineHeight: 1 }}>&#8221;</span>
+          {visibleCount === undefined ? (
+            <div className="h-[220px]" />
+          ) : (
+            <>
+              <div className="overflow-hidden" onMouseEnter={pause} onMouseLeave={resume}>
+                <div
+                  className="flex"
+                  style={{
+                    transform: `translateX(-${current * cardWidthPct}%)`,
+                    transition: "transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+                    willChange: "transform",
+                  }}
+                >
+                  {TESTIMONIALS.map((t) => (
+                    <div key={t.id} className="flex-shrink-0 px-3" style={{ width: `${cardWidthPct}%` }}>
+                      <div className="flex flex-col justify-between h-full bg-[#FFF8F3] rounded-2xl p-6 border border-[#F5EBE0]">
+                        <div className="mb-4"><StarRating rating={t.rating} /></div>
+                        <p className="text-[14px] font-medium text-[#4b5563] leading-relaxed flex-1 mb-6">{t.review}</p>
+                        <div className="flex items-end justify-between">
+                          <p className="text-[15px] font-bold text-[#1a1a1a]">{t.name}</p>
+                          <span className="text-[#FF6A00]" style={{ fontSize: "52px", lineHeight: 1 }}>&#8221;</span>
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
 
-          {/* Dots */}
-          <div className="mt-8 flex items-center justify-center gap-2">
-            {Array.from({ length: maxIndex + 1 }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => { goTo(i); startTimer(); }}
-                aria-label={`Go to testimonial ${i + 1}`}
-                className={`rounded-full transition-all duration-300 ${i === current ? "w-3 h-3 bg-[#FF6A00]" : "w-2 h-2 bg-[#d0c4ba]"}`}
-              />
-            ))}
-          </div>
+              {/* Dots */}
+              <div className="mt-8 flex items-center justify-center gap-2">
+                {Array.from({ length: maxIndex + 1 }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => { goTo(i); startTimer(); }}
+                    aria-label={`Go to testimonial ${i + 1}`}
+                    className={`rounded-full transition-all duration-300 ${i === current ? "w-3 h-3 bg-[#FF6A00]" : "w-2 h-2 bg-[#d0c4ba]"}`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </AnimateOnScroll>
 
       </div>

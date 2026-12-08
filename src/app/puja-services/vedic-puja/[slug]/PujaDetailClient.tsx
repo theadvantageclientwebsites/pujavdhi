@@ -151,7 +151,7 @@ export default function PujaDetailClient({ service, prevService, nextService }: 
                         })}
                       </svg>
                     </div>
-                    <Image src={service.image} alt={service.title} width={430} height={380} className="w-full h-auto object-cover relative z-0" priority />
+                    <Image src={service.image} alt={service.title} width={430} height={380} unoptimized className="w-full h-auto object-cover relative z-0" priority />
                     <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#2D1A0E]/50 to-transparent z-20 pointer-events-none" />
                     <div className="absolute bottom-4 left-4 z-30 flex items-center gap-2">
                       <span className="w-6 h-6 rounded-full bg-[#FF6A00] flex items-center justify-center flex-shrink-0"><RiFlowerLine className="text-white text-[11px]" /></span>
