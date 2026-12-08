@@ -71,6 +71,7 @@ export default function ServiceCard({ service, index = 0 }: ServiceCardProps) {
           src={service.image}
           alt={service.title}
           fill
+          unoptimized
           sizes="(max-width: 640px) 100vw, 44vw"
           className="object-cover object-center"
         />
