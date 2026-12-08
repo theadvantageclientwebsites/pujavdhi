@@ -18,7 +18,7 @@ export default function AboutSection() {
           {/* LEFT image */}
           <AnimateOnScroll variant="fade-right" className="relative flex-shrink-0 w-full max-w-[340px] lg:max-w-[500px]">
             <div className="overflow-hidden w-full" style={{ borderRadius: "180px 180px 16px 16px" }}>
-              <Image src="/home/home_about_us.webp" alt="Golden diya lamp with rose petals" width={400} height={480} className="w-full h-auto object-cover" priority />
+              <Image src="/home/home_about_us.webp" alt="Golden diya lamp with rose petals" width={400} height={480} unoptimized className="w-full h-auto object-cover" priority />
             </div>
             <div className="absolute bottom-1 left-1/2 -translate-x-1/2 lg:left-1 lg:translate-x-0 flex items-center gap-3 bg-white rounded-xl shadow-[0_4px_24px_rgba(0,0,0,0.12)] px-4 py-3 min-w-[190px]">
               <span className="flex-shrink-0 w-9 h-9 rounded-full bg-[#FFF0E6] flex items-center justify-center text-[#FF6A00] text-lg">

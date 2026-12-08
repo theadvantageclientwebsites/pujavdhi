@@ -32,6 +32,7 @@ export default function AboutMissionSection() {
                   alt="Golden diya lamp with rose petals"
                   width={400}
                   height={480}
+                  unoptimized
                   className="w-full h-auto object-cover"
                   priority
                 />
