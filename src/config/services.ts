@@ -316,7 +316,7 @@ export const PUJA_SERVICES: PujaService[] = [
       "Black sesame, water, rice, Kusha grass, white flowers, fruits, food offerings, and priest-prescribed materials.",
     mantras:
       "Pitru Sukta, Pitru Tarpan mantras, and Vishnu/Shiva prayers as prescribed by the ceremony.",
-    image: "/vedic_puja/Picture8.jpg",
+    image: "/vedic_puja/Picture8.webp",
     amount: 5000,
   },
 
@@ -349,7 +349,7 @@ export const PUJA_SERVICES: PujaService[] = [
       "Black sesame, sesame oil, black cloth where customary, blue/black flowers, fruits, Diya, and priest-prescribed materials.",
     mantras:
       "Om Sham Shanaishcharaya Namah — recited with the prescribed Jaap count by the conducting priest.",
-    image: "/vedic_puja/sani_puja.jpg",
+    image: "/vedic_puja/sani_puja.webp",
     amount: 5000,
   },
 
