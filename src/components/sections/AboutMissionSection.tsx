@@ -44,7 +44,7 @@ export default function AboutMissionSection() {
                 </span>
                 <div>
                   <p className="text-[12px] font-medium text-[#4b5563] leading-tight">Trusted by</p>
-                  <p className="text-[14px] mt-1 font-semibold text-[#FF6A00] leading-tight">Families Across India</p>
+                  <p className="text-[14px] mt-1 font-semibold text-[#FF6A00] leading-tight">Families Across the World</p>
                 </div>
               </div>
             </AnimateOnScroll>

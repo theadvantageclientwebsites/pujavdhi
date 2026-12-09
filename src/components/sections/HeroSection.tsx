@@ -119,14 +119,7 @@ export default function HeroSection() {
                 {/* Bottom-left accent dot */}
                 <div className="absolute -bottom-1 -left-1 w-3 h-3 rounded-full bg-[#FF6A00]/40" />
 
-                {/* Floating stat badge */}
-                <div className="absolute -top-4 -left-4 bg-white rounded-xl shadow-lg border border-[#F0E8DF] px-3 py-2.5 flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-lg bg-[#FFF0E6] flex items-center justify-center text-[#FF6A00] text-[14px] flex-shrink-0">🪔</span>
-                  <div className="leading-tight">
-                    <p className="text-[10px] font-bold text-[#FF6A00] uppercase tracking-wide">1000+</p>
-                    <p className="text-[11px] font-bold text-[#1a1a1a]">Pujas Done</p>
-                  </div>
-                </div>
+               
 
               </div>
             </AnimateOnScroll>
