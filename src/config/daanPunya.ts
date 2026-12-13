@@ -40,7 +40,7 @@ export const DAAN_SERVICES: DaanService[] = [
       { label: "Puja and Bhoj for 5 Brahmins with ₹101 Each Brahman",  amount:  4100 },
       { label: "Puja and Bhoj for 11 Brahmins with ₹101 Each Brahman", amount:  8200 },
     ],
-    image: "/daan_punya/brahman_bhoj.webp",
+    image: "/daan_punya/Feeding-Ceremony-in-a-Golden-Temple.webp",
   },
 
   // ─── 2. Deen Bandhu Baal Bhoj ─────────────────────────────────
@@ -63,7 +63,7 @@ export const DAAN_SERVICES: DaanService[] = [
       { label: "11 Children (11–20 children)",  amount:  2100 },
       { label: "21 Children (21–50 children)",  amount:  4100 },
     ],
-    image: "/daan_punya/feed_children.webp",
+    image: "/daan_punya/Krishnas-Blessing-Feeding-Children.webp",
   },
 
   // ─── 3. Gau Grass Feeding ──────────────────────────────────────
@@ -84,7 +84,7 @@ export const DAAN_SERVICES: DaanService[] = [
     packages: [
       { label: "Chana, Gud & Hara Ghaas Seva", amount: 1100 },
     ],
-    image: "/daan_punya/feed_cow.webp",
+    image: "/daan_punya/Devotional-Cow-Feeding-at-Temple.webp",
   },
 
   // ─── 4. Kambal Daan ────────────────────────────────────────────
@@ -107,6 +107,6 @@ export const DAAN_SERVICES: DaanService[] = [
       { label: "Blanket Donation for 5 People",  amount:  3500 },
       { label: "Blanket Donation for 11 People", amount:  8000 },
     ],
-    image: "/daan_punya/donate_blanket.webp",
+    image: "/daan_punya/Warm-Blanket-Gift-at-the-Temple.webp",
   },
 ];

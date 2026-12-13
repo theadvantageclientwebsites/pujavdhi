@@ -83,16 +83,21 @@ function StripeForm({
   formData,
   onPaid,
   onError,
+  currency = "inr",
 }: {
-  service:  PujaService;
-  formData: FormData;
-  onPaid:   () => void;
-  onError:  (msg: string) => void;
+  service:   PujaService;
+  formData:  FormData;
+  onPaid:    () => void;
+  onError:   (msg: string) => void;
+  currency?: "inr" | "gbp";
 }) {
   const stripe      = useStripe();
   const elements    = useElements();
   const [busy, setBusy]           = useState(false);
   const [cardError, setCardError] = useState<string | null>(null);
+  const fmtAmt = (p: number) => currency === "gbp"
+    ? `£${(p / 100).toLocaleString("en-GB")}`
+    : `₹${(p / 100).toLocaleString("en-IN")}`;
 
   const handlePay = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -138,7 +143,7 @@ function StripeForm({
           <p className="text-[11px] text-[#4b5563] mt-0.5">{formData.date}</p>
         </div>
         <p className="text-[16px] font-bold text-[#FF6A00]">
-          ₹{(service.amount / 100).toLocaleString("en-IN")}
+          {fmtAmt(service.amount)}
         </p>
       </div>
 
@@ -157,7 +162,7 @@ function StripeForm({
       >
         {busy
           ? <><RiLoader4Line className="animate-spin" /> Processing…</>
-          : <><RiLockLine /> Pay ₹{(service.amount / 100).toLocaleString("en-IN")} <RiArrowRightLine /></>
+          : <><RiLockLine /> Pay {fmtAmt(service.amount)} <RiArrowRightLine /></>
         }
       </button>
 
@@ -200,9 +205,11 @@ function Field({
 export default function BookingModal({
   service,
   onClose,
+  currency = "inr",
 }: {
-  service: PujaService;
-  onClose: () => void;
+  service:   PujaService;
+  onClose:   () => void;
+  currency?: "inr" | "gbp";
 }) {
   const [step, setStep]                   = useState<Step>("pinging");
   const [errorMsg, setErrorMsg]           = useState<string | null>(null);
@@ -239,7 +246,7 @@ export default function BookingModal({
     try {
       const intent = await createPaymentIntent({
         amount:   service.amount,
-        currency: "inr",
+        currency: currency,
         metadata: {
           serviceName: service.title,
           userName:    form.name,
@@ -337,6 +344,7 @@ export default function BookingModal({
                   formData={form}
                   onPaid={() => setStep("paid")}
                   onError={(msg) => { setErrorMsg(msg); setStep("error"); }}
+                  currency={currency}
                 />
               </div>
             </Elements>
@@ -357,7 +365,7 @@ export default function BookingModal({
                 <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Name:</span> {form.name}</p>
                 <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Service:</span> {service.title}</p>
                 <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Date:</span> {form.date}</p>
-                <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Amount:</span> ₹{(service.amount / 100).toLocaleString("en-IN")}</p>
+                <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Amount:</span> {currency === "gbp" ? `£${(service.amount / 100).toLocaleString("en-GB")}` : `₹${(service.amount / 100).toLocaleString("en-IN")}`}</p>
               </div>
               <button onClick={onClose} className="w-full rounded-lg bg-[#FF6A00] px-6 py-3 text-[14px] font-bold text-white hover:bg-[#e55f00] transition-colors">
                 Done
