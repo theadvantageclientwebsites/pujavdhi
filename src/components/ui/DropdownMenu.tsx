@@ -68,8 +68,8 @@ function DropdownMenuInner({ item }: DropdownMenuProps) {
           role="menu"
         >
           <ul className="py-2">
-            {item.children.map((child) => (
-              <li key={child.href} role="none">
+            {item.children.map((child, i) => (
+              <li key={`${child.href}-${i}`} role="none">
                 <Link
                   href={child.href ?? "/"}
                   role="menuitem"

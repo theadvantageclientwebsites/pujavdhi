@@ -82,8 +82,8 @@ function MobileMenuInner() {
                     </button>
                     {openDropdown === item.label && (
                       <ul className="bg-[#FFF0E6]">
-                        {item.children.map((child) => (
-                          <li key={child.href}>
+                        {item.children.map((child, i) => (
+                          <li key={`${child.href}-${i}`}>
                             <Link
                               href={child.href ?? "/"}
                               onClick={close}
