@@ -1,6 +1,6 @@
 export type DaanPackage = {
-  label: string;       // e.g. "Brahman Bhoj for 1 Person"
-  amount: number;      // in paise
+  label: string;
+  amount: number; // in paise
 };
 
 export type DaanService = {
@@ -36,21 +36,21 @@ export const DAAN_SERVICES: DaanService[] = [
       "Attainment of Lakshmi (Lakshmi Prapti)",
     ],
     packages: [
-      { label: "Brahman Bhoj for 1 Brahmin with ₹101 Dakshina", amount:  80000 },
-      { label: "Brahman Bhoj for 5 Brahmins with ₹101 Each",    amount: 350000 },
-      { label: "Brahman Bhoj for 11 Brahmins with ₹101 Each",   amount: 750000 },
+      { label: "Brahman Bhoj for 1 Brahmin with ₹101 Dakshina",        amount:  100000 },
+      { label: "Puja and Bhoj for 5 Brahmins with ₹101 Each Brahman",  amount:  410000 },
+      { label: "Puja and Bhoj for 11 Brahmins with ₹101 Each Brahman", amount:  820000 },
     ],
     image: "/daan_punya/brahman_bhoj.webp",
   },
 
-  // ─── 2. Feed Unprivileged Children ────────────────────────────
+  // ─── 2. Deen Bandhu Baal Bhoj ─────────────────────────────────
   {
     id: 2,
     slug: "feed-unprivileged-children",
-    title: "Feed Unprivileged Children",
-    eyebrow: "Deen Bandhu Baal Bhoj",
+    title: "Deen Bandhu Baal Bhoj",
+    eyebrow: "Feed Unprivileged Children",
     description:
-      "Annadaan, the gift of food, is called the mahadaan — the greatest of all gifts. The shastras place it above every other charity, because food is the one gift that satisfies completely. This bhoj feeds the children who need that friend most.",
+      "Annadaan, the gift of food, is called the mahadaan — the greatest of all gifts. The shastras place it above every other charity, because food is the one gift that satisfies completely. Deen Bandhu means the friend of the poor, and this bhoj feeds the children who need that friend most.",
     benefits: [
       "The great merit of annadaan, the highest daan (Mahadaan Punya)",
       "The blessings of Annapurna Mata over the home",
@@ -59,21 +59,21 @@ export const DAAN_SERVICES: DaanService[] = [
       "Growth of wealth that is shared and blessed (Lakshmi Kripa)",
     ],
     packages: [
-      { label: "Feed 5 Children  (5–10 children)",   amount:  90000 },
-      { label: "Feed 11 Children (11–20 children)",  amount: 175000 },
-      { label: "Feed 21 Children (21–50 children)",  amount: 335000 },
+      { label: "5 Children  (5–10 children)",   amount:  90000 },
+      { label: "11 Children (11–20 children)",  amount: 175000 },
+      { label: "21 Children (21–50 children)",  amount: 335000 },
     ],
     image: "/daan_punya/feed_children.webp",
   },
 
-  // ─── 3. Feed Cow ───────────────────────────────────────────────
+  // ─── 3. Gau Grass Feeding ──────────────────────────────────────
   {
     id: 3,
     slug: "feed-cow",
-    title: "Feed Cow",
-    eyebrow: "Gau Grass Feeding",
+    title: "Gau Grass Feeding",
+    eyebrow: "Feed Cow",
     description:
-      "Kamdhenu is the divine cow of Hindu tradition — the wish-fulfilling cow who carries in her body all the gods, all the sacred rivers, and all the elements of the cosmos. To worship Kamdhenu is to ask the most generous mother of the universe for her blessing.",
+      "Kamdhenu is the divine cow of Hindu tradition — the wish-fulfilling cow who emerged from the cosmic ocean during the great churning. She carries within her body all the gods, all the sacred rivers, and all the elements of the cosmos. To worship Kamdhenu is to ask the most generous mother of the universe for her blessing.",
     benefits: [
       "The divine blessings of Lord Krishna",
       "Removal of all negative karma",
@@ -82,19 +82,17 @@ export const DAAN_SERVICES: DaanService[] = [
       "Freedom from unknown fears (Agyat Bhay Mukti)",
     ],
     packages: [
-      { label: "Chana, Gud & Hara Ghaas Seva (1 Cow)",   amount:  90000 },
-      { label: "Chana, Gud & Hara Ghaas Seva (5 Cows)",  amount: 400000 },
-      { label: "Chana, Gud & Hara Ghaas Seva (11 Cows)", amount: 850000 },
+      { label: "Chana, Gud & Hara Ghaas Seva", amount: 90000 },
     ],
     image: "/daan_punya/feed_cow.webp",
   },
 
-  // ─── 4. Donate Blanket ─────────────────────────────────────────
+  // ─── 4. Kambal Daan ────────────────────────────────────────────
   {
     id: 4,
     slug: "donate-blanket",
-    title: "Donate Blanket",
-    eyebrow: "Kambal Daan",
+    title: "Kambal Daan",
+    eyebrow: "Donate Blanket",
     description:
       "Vastra daan, the gift of clothing, ranks among the most meritorious charities in the shastras. A blanket given in winter is its purest form. It answers a real and immediate suffering.",
     benefits: [
