@@ -83,7 +83,7 @@ function StripeForm({
   formData,
   onPaid,
   onError,
-  currency = "inr",
+  currency = "gbp",
 }: {
   service:   PujaService;
   formData:  FormData;
@@ -205,7 +205,7 @@ function Field({
 export default function BookingModal({
   service,
   onClose,
-  currency = "inr",
+  currency = "gbp",
 }: {
   service:   PujaService;
   onClose:   () => void;

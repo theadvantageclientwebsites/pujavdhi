@@ -30,8 +30,7 @@ import {
   RiMusicLine,
   RiArrowRightLine,
 } from "react-icons/ri";
-import type { PujaService } from "@/config/services";
-import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
+import type { PujaService } from "@/config/services";import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
 
 const BookingModal = dynamic(() => import("@/components/ui/BookingModal"), { ssr: false });
 
@@ -60,7 +59,13 @@ type Props = {
 };
 
 export default function PujaDetailClient({ service, prevService, nextService }: Props) {
-  const [showModal, setShowModal] = useState(false);
+  const [showModal,    setShowModal]    = useState(false);
+  const [selectedPkg,  setSelectedPkg]  = useState(service.packages?.[0] ?? null);
+
+  // Build a service object with the selected package amount for the modal
+  const serviceForModal = selectedPkg
+    ? { ...service, title: `${service.title} — ${selectedPkg.label}`, amount: selectedPkg.amount }
+    : service;
 
   return (
     <>
@@ -115,6 +120,34 @@ export default function PujaDetailClient({ service, prevService, nextService }: 
                 </AnimateOnScroll>
 
                 <AnimateOnScroll variant="fade-up" delay={280}>
+                  {/* Package selector — only for pujas with multiple options */}
+                  {service.packages && service.packages.length > 0 && (
+                    <div className="mt-6 bg-white rounded-xl border border-[#E8D5C4] p-5">
+                      <p className="text-[13px] font-bold text-[#1a1a1a] mb-4">Select Package</p>
+                      <div className="flex flex-col gap-3">
+                        {service.packages.map((pkg, i) => (
+                          <label key={i}
+                            className={`flex items-center justify-between gap-4 rounded-xl border-2 px-4 py-3.5 cursor-pointer transition-all ${
+                              selectedPkg?.label === pkg.label
+                                ? "border-[#FF6A00] bg-[#FFF0E6]"
+                                : "border-[#E8D5C4] bg-white hover:border-[#FF6A00]/40"
+                            }`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${selectedPkg?.label === pkg.label ? "border-[#FF6A00]" : "border-[#ccc]"}`}>
+                                {selectedPkg?.label === pkg.label && <div className="w-2 h-2 rounded-full bg-[#FF6A00]" />}
+                              </div>
+                              <span className="text-[13px] font-semibold text-[#1a1a1a]">{pkg.label}</span>
+                            </div>
+                            <span className="text-[15px] font-bold text-[#FF6A00] flex-shrink-0">
+                              £{(pkg.amount / 100).toLocaleString("en-GB")}
+                            </span>
+                            <input type="radio" className="sr-only" checked={selectedPkg?.label === pkg.label} onChange={() => setSelectedPkg(pkg)} />
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   <div className="mt-8 flex flex-wrap gap-4">
                     <button
                       onClick={() => setShowModal(true)}
@@ -259,7 +292,7 @@ export default function PujaDetailClient({ service, prevService, nextService }: 
         </div>
       </main>
 
-      {showModal && <BookingModal service={service} onClose={() => setShowModal(false)} />}
+      {showModal && <BookingModal service={serviceForModal} onClose={() => setShowModal(false)} currency="gbp" />}
     </>
   );
 }
