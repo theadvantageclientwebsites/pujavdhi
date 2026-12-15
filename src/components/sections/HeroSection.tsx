@@ -86,40 +86,52 @@ export default function HeroSection() {
             </div>
 
             {/* RIGHT image */}
-            <AnimateOnScroll variant="fade-left" delay={100} className="flex-shrink-0 flex items-center justify-center lg:w-[46%] relative z-20">
-              <div className="relative w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[400px]">
+            <AnimateOnScroll variant="fade-left" delay={100} className="flex-shrink-0 flex items-center justify-center lg:w-[48%] relative z-20">
+              <div className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[480px]" style={{ marginBottom: "2.5rem", marginRight: "2rem" }}>
 
-                {/* Offset shadow block */}
-                <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl bg-[#FF6A00]/15" />
+                {/* Back orange block — rotated */}
+                <div
+                  className="absolute inset-0 rounded-[22px] bg-gradient-to-br from-[#FF6A00] to-[#ffb347]"
+                  style={{ transform: "rotate(4deg) translate(10px, 10px)", zIndex: 0 }}
+                  aria-hidden="true"
+                />
+
+                {/* Middle cream block */}
+                <div
+                  className="absolute inset-0 rounded-[22px] bg-[#FDF3EB] border border-[#F0E0C8]"
+                  style={{ transform: "rotate(-2deg) translate(-4px, 4px)", zIndex: 1 }}
+                  aria-hidden="true"
+                />
 
                 {/* Main image card */}
-                <div className="relative rounded-2xl overflow-hidden border-2 border-[#FF6A00]/30 shadow-xl">
+                <div className="relative z-10 rounded-[18px] overflow-hidden shadow-xl border-[3px] border-white">
                   <Image
                     src="/home/home_hero_section.webp"
                     alt="Family performing Vedic puja online"
-                    width={400}
-                    height={420}
+                    width={500}
+                    height={480}
                     priority
                     unoptimized
                     className="w-full h-auto object-cover block"
                   />
-                  {/* Bottom gradient overlay */}
+                  {/* Bottom gradient + label */}
                   <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#1a0a00]/50 to-transparent pointer-events-none" />
-                  {/* Bottom label */}
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="w-7 h-7 rounded-full bg-[#FF6A00] flex items-center justify-center text-white text-[12px]">🕉️</span>
-                      <span className="text-white text-[12px] font-semibold tracking-wide drop-shadow">Authentic Vedic Rituals</span>
-                    </div>
+                  <div className="absolute bottom-4 left-4 flex items-center gap-2 z-10">
+                    <span className="w-6 h-6 rounded-full bg-[#FF6A00] flex items-center justify-center flex-shrink-0">
+                      <Image src="/om_icon.png" alt="Om" width={14} height={14} className="object-contain brightness-[100] invert" />
+                    </span>
+                    <span className="text-[12px] font-bold text-white drop-shadow">Authentic Vedic Rituals</span>
                   </div>
                 </div>
 
-                {/* Top-right accent dot */}
-                <div className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-[#FF6A00] border-2 border-white shadow" />
-                {/* Bottom-left accent dot */}
-                <div className="absolute -bottom-1 -left-1 w-3 h-3 rounded-full bg-[#FF6A00]/40" />
+              
 
-               
+                {/* Dot grid — bottom left */}
+                <div className="absolute -bottom-3 -left-3 grid grid-cols-5 gap-[4px] z-0 opacity-50" aria-hidden="true">
+                  {Array.from({ length: 25 }).map((_, i) => (
+                    <span key={i} className="w-[4px] h-[4px] rounded-full bg-[#FF6A00]" />
+                  ))}
+                </div>
 
               </div>
             </AnimateOnScroll>

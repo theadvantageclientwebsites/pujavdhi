@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import {
   RiArrowRightLine,
@@ -24,9 +24,6 @@ import {
   RiFlowerLine,
 } from "react-icons/ri";
 import type { PujaService } from "@/config/services";
-import dynamic from "next/dynamic";
-
-const BookingModal = dynamic(() => import("@/components/ui/BookingModal"), { ssr: false });
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   RiShieldLine:       <RiShieldLine />,
@@ -55,7 +52,6 @@ type ServiceCardProps = {
 
 export default function ServiceCard({ service, index = 0 }: ServiceCardProps) {
   const imageRight = index % 2 !== 0;
-  const [showModal, setShowModal] = useState(false);
 
   return (
     <article
@@ -141,16 +137,14 @@ export default function ServiceCard({ service, index = 0 }: ServiceCardProps) {
             </p>
           </div>
 
-          <button
-            onClick={() => setShowModal(true)}
+          <Link
+            href={`/puja-services/vedic-puja/${service.slug}`}
             className="flex-shrink-0 inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[13px] font-semibold text-white whitespace-nowrap"
             style={{ backgroundColor: "#6B1F1F", boxShadow: "0 0 0 2px #C9914A" }}
           >
             Book Now
             <RiArrowRightLine className="text-[13px]" />
-          </button>
-
-          {showModal && <BookingModal service={service} onClose={() => setShowModal(false)} />}
+          </Link>
         </div>
 
       </div>
