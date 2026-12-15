@@ -142,7 +142,7 @@ export default function ServiceCard({ service, index = 0 }: ServiceCardProps) {
             className="flex-shrink-0 inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[13px] font-semibold text-white whitespace-nowrap"
             style={{ backgroundColor: "#6B1F1F", boxShadow: "0 0 0 2px #C9914A" }}
           >
-            Book Now
+            View Details
             <RiArrowRightLine className="text-[13px]" />
           </Link>
         </div>
