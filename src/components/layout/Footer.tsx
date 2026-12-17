@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  RiMapPin2Line,
   RiPhoneLine,
   RiMailLine,
   RiFacebookFill,
@@ -130,12 +129,6 @@ export default function Footer() {
               Contact Us
             </h3>
             <ul className="flex flex-col gap-4">
-              <li className="flex items-start gap-3">
-                <RiMapPin2Line className="text-[#FF6A00] text-[17px] flex-shrink-0 mt-[2px]" />
-                <span className="text-[13px] font-medium text-[#a0a0a0] leading-relaxed">
-                  Sacred Land of India,<br />Serving Worldwide
-                </span>
-              </li>
               <li className="flex items-center gap-3">
                 <RiPhoneLine className="text-[#FF6A00] text-[17px] flex-shrink-0" />
                 <a

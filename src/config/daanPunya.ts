@@ -59,9 +59,9 @@ export const DAAN_SERVICES: DaanService[] = [
       "Growth of wealth that is shared and blessed (Lakshmi Kripa)",
     ],
     packages: [
-      { label: "5 Children  (5–10 children)",   amount:  1100 },
-      { label: "11 Children (11–20 children)",  amount:  2100 },
-      { label: "21 Children (21–50 children)",  amount:  4100 },
+      { label: "5 Children  (5–10 children)",   amount:  2100 },
+      { label: "11 Children (11–20 children)",  amount:  4100 },
+      { label: "21 Children (21–50 children)",  amount:  6500 },
     ],
     image: "/daan_punya/Krishnas-Blessing-Feeding-Children.webp",
   },

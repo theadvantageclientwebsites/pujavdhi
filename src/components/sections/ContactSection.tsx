@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   RiPhoneLine,
   RiMailLine,
-  RiMapPin2Line,
   RiWhatsappLine,
   RiSendPlaneLine,
   RiCheckboxCircleLine,
@@ -27,13 +26,6 @@ const CONTACT_ITEMS = [
     value: "info@pujavdhi.com",
     sub: "Mon–Sat: 9:00 AM – 8:00 PM",
     href: "mailto:info@pujavdhi.com",
-  },
-  {
-    icon: <RiMapPin2Line />,
-    label: "Location",
-    value: "Sacred Land of India",
-    sub: "Serving Worldwide",
-    href: "#",
   },
   {
     icon: <RiWhatsappLine />,
@@ -65,6 +57,16 @@ export default function ContactSection() {
     e.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
+
+    // Build WhatsApp message and open
+    const msg = encodeURIComponent(
+      `*New Enquiry from Pujavdhi Website*\n\n` +
+      `*Name:* ${form.name}\n` +
+      `*Email:* ${form.email}\n` +
+      `*Phone:* ${form.phone || "Not provided"}\n` +
+      `*Message:* ${form.message}`
+    );
+    window.open(`https://wa.me/447864055475?text=${msg}`, "_blank");
     setSubmitted(true);
   };
 
