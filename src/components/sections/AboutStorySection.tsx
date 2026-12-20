@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
 
 export default function AboutStorySection() {
@@ -39,18 +38,9 @@ export default function AboutStorySection() {
                 We bring the wisdom of generations to your doorstep by connecting you with
                 qualified Pandits who follow age-old traditions with purity and devotion.
               </p>
-            </AnimateOnScroll>
-
-            {/* CTA — same as AboutSection */}
-            <AnimateOnScroll variant="fade-up" delay={220}>
-              <div className="mt-8 flex justify-center lg:justify-start">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center justify-center rounded-md bg-[#FF6A00] px-7 py-3 text-[14px] font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-[#e55f00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6A00]"
-                >
-                  Know More About Us
-                </Link>
-              </div>
+              <p className="mt-4 text-[14px] font-medium leading-relaxed text-[#4b5563] max-w-[480px] mx-auto lg:mx-0">
+                This site was created following my attendance at a Havan and Puja ceremony at a relative's home. During the rituals, I noticed that several traditional practices were shortened and overlooked. I was particularly concerned by the lack of proper guidance for attendees, especially the younger generation. Rather than being guided to respectfully offer the samagri into the Havan Kund, as an act of offering and feeding the deity, it was simply being thrown into the sacred fire. I also noticed that several mantras were not pronounced correctly and that a number of important ritual procedures were missed or omitted. This experience inspired me to create this site to promote a better understanding of the meaning, significance, correct procedures and traditional practices of these sacred rituals, helping to preserve them for future generations.
+              </p>
             </AnimateOnScroll>
           </div>
 

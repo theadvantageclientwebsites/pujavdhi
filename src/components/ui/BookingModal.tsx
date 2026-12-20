@@ -96,8 +96,8 @@ function StripeForm({
   const [busy, setBusy]           = useState(false);
   const [cardError, setCardError] = useState<string | null>(null);
   const fmtAmt = (p: number) => currency === "gbp"
-    ? `£${(p / 100).toLocaleString("en-GB")}`
-    : `₹${(p / 100).toLocaleString("en-IN")}`;
+    ? `£${p / 100}`
+    : `₹${p / 100}`;
 
   const handlePay = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -365,7 +365,7 @@ export default function BookingModal({
                 <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Name:</span> {form.name}</p>
                 <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Service:</span> {service.title}</p>
                 <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Date:</span> {form.date}</p>
-                <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Amount:</span> {currency === "gbp" ? `£${(service.amount / 100).toLocaleString("en-GB")}` : `₹${(service.amount / 100).toLocaleString("en-IN")}`}</p>
+                <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Amount:</span> {currency === "gbp" ? `£${service.amount / 100}` : `₹${service.amount / 100}`}</p>
               </div>
               <button onClick={onClose} className="w-full rounded-lg bg-[#FF6A00] px-6 py-3 text-[14px] font-bold text-white hover:bg-[#e55f00] transition-colors">
                 Done

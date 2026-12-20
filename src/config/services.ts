@@ -89,7 +89,7 @@ export const PUJA_SERVICES: PujaService[] = [
     pujasamagri:
       "Milk, curd, honey, ghee, sugar, Bilva leaves, white flowers, sandalwood paste, holy water, incense, Diya, and fruits.",
     mantras:
-      "Sri Rudram (Namakam-Chamakam) and Maha Mrityunjaya Mantra — recited with prescribed counts.",
+      "Sri Rudram (Namakam-Chamakam) and Maha Mrityunjay Mantra — recited with prescribed counts.",
     image: "/vedic_puja/rudra_abhishek.webp",
     amount: 7500,
   },
@@ -132,10 +132,10 @@ export const PUJA_SERVICES: PujaService[] = [
     id: 4,
     slug: "maha-mrityunjaya-jaap",
     eyebrow: "For Health, Protection & Spiritual Strength",
-    title: "Maha Mrityunjaya Jaap Puja",
+    title: "Maha Mrityunjay Jaap Puja",
     deity: "Lord Shiva — Tryambakeshwara",
     description:
-      "The Maha Mrityunjaya Mantra is revered as one of the most potent and life-affirming mantras in the Vedic tradition. Dedicated to Lord Shiva in his Tryambakeshwara form, this mantra jaap puja is traditionally sought for protection from illness, courage during adversity, and the spiritual strength to transcend fear and uncertainty. It is a deeply personal act of surrender, faith, and prayer for the wellbeing of self and family.",
+      "The Maha Mrityunjay Mantra is revered as one of the most potent and life-affirming mantras in the Vedic tradition. Dedicated to Lord Shiva in his Tryambakeshwara form, this mantra jaap puja is traditionally sought for protection from illness, courage during adversity, and the spiritual strength to transcend fear and uncertainty. It is a deeply personal act of surrender, faith, and prayer for the wellbeing of self and family.",
     benefits: [
       "Traditionally associated with healing, recovery, and protection from illness",
       "Cultivates courage, calmness, and spiritual resilience in difficult times",
@@ -151,7 +151,7 @@ export const PUJA_SERVICES: PujaService[] = [
     whenToPerform:
       "Health challenges, illness recovery, fearful or uncertain phases, before surgeries, and personal spiritual observances",
     ceremonyInvolves:
-      "Sankalp, Shiva invocation, prescribed Maha Mrityunjaya Mantra Jaap, Shiva Abhishek where included, Aarti, and Prasad.",
+      "Sankalp, Shiva invocation, prescribed Maha Mrityunjay Mantra Jaap, Shiva Abhishek where included, Aarti, and Prasad.",
     pujasamagri:
       "Shiva puja items, Bilva leaves, milk, water, incense, Diya, white flowers, and fruits.",
     mantras:
@@ -219,7 +219,7 @@ export const PUJA_SERVICES: PujaService[] = [
       { icon: "RiLeafLine",   label: "Life Positivity" },
     ],
     whenToPerform:
-      "After astrologer identifies Kaal Sarp Dosh in the birth chart, ideally performed at Trimbakeshwar or a Shiva temple on an auspicious muhurat",
+      "After astrologer identifies Kaal Sarp Dosh in the birth chart, ideally performed at a Shiva temple on an auspicious muhurat",
     ceremonyInvolves:
       "Sankalp, Ganesh Puja, Shiva and Naga Devata worship, prescribed mantra Jaap, Homa/Havan, Aarti, and Prasad.",
     pujasamagri:
@@ -240,10 +240,10 @@ export const PUJA_SERVICES: PujaService[] = [
     description:
       "Among the Ten Mahavidyas, Maa Bagalamukhi is associated with the power of Stambhan — traditionally understood as the ability to restrain harmful activities and opposing forces. Devotees seek her blessings for the strength to face adverse circumstances with composure, protection from unjust opposition, clarity in critical decision-making, and mental stability during life's most challenging phases.",
     benefits: [
-      "Seeks strength to face difficult circumstances with clarity and composure",
-      "Protection from unjust opposition, hostile behavior, and adverse forces",
-      "Clarity of thought and wise decision-making when multiple challenges arise",
+      "Protection & rivalry control: Traditionally used to silence opposition and protect against jealousy, evil eye, black magic, and negative influences",
+      "Legal & dispute resolution: Traditionally used to seek favorable outcomes in court cases, tax investigations, financial disputes, and false accusations",
       "Mental stability and patience during periods of deep uncertainty",
+      "Clarity of thought and wise decision-making when multiple challenges arise",
       "Strengthens resolve and spiritual courage through focused mantra practice",
     ],
     benefitChips: [
@@ -304,7 +304,7 @@ export const PUJA_SERVICES: PujaService[] = [
     title: "Pitru Dosh Shanti Puja",
     deity: "Pitru Devatas — Ancestral Deities",
     description:
-      "The Pitru Dosh Shanti Puja is a sacred Vedic ceremony of ancestral remembrance, gratitude, and spiritual liberation. Through the revered traditions of Pind Daan and Pitru Puja — performed at Gaya and sacred tirthas — prayers are offered for the peace of departed ancestors. This puja also opens a pathway for devotees to seek blessings for marriage, parenthood, and lasting family prosperity, addressing challenges traditionally linked to unresolved ancestral karma.",
+      "The Pitru Dosh Shanti Puja is a sacred Vedic ceremony of ancestral remembrance, gratitude, and spiritual liberation. Through the revered traditions of Pind Daan and Pitru Puja — performed at sacred tirthas — prayers are offered for the peace of departed ancestors. This puja also opens a pathway for devotees to seek blessings for marriage, parenthood, and lasting family prosperity, addressing challenges traditionally linked to unresolved ancestral karma.",
     benefits: [
       "Offers prayers for the peace and spiritual liberation of departed ancestors",
       "Seeks blessings for marriage — removes delays and invites a suitable match",
@@ -318,7 +318,7 @@ export const PUJA_SERVICES: PujaService[] = [
       { icon: "RiHandHeartLine", label: "Marriage & Children" },
     ],
     whenToPerform:
-      "Pitru Paksha, Amavasya, Gaya pilgrimage, when a Vedic astrologer identifies Pitra Dosh, and on priest-advised auspicious dates",
+      "Pitru Paksha, Amavasya, when a Vedic astrologer identifies Pitra Dosh, and on priest-advised auspicious dates",
     ceremonyInvolves:
       "Sankalp, ancestral invocation, Pind Daan and Tarpan offerings, Pitru Sukta recitation, Vishnu or Shiva worship, charitable food offerings, Aarti, and Prasad.",
     pujasamagri:

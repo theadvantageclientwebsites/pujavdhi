@@ -14,7 +14,7 @@ export const NAV_ITEMS: NavItem[] = [
       { label: "Ganesh Puja", href: "/puja-services/vedic-puja/ganesh-puja" },
       { label: "Rudrabhishek Puja", href: "/puja-services/vedic-puja/rudra-abhishek" },
       { label: "Satyanarayan Vrat Katha", href: "/puja-services/vedic-puja/satyanarayan-katha" },
-      { label: "Maha Mrityunjaya Jaap Puja", href: "/puja-services/vedic-puja/maha-mrityunjaya-jaap" },
+      { label: "Maha Mrityunjay Jaap Puja", href: "/puja-services/vedic-puja/maha-mrityunjaya-jaap" },
       { label: "Manglik Dosh Nivaran Puja", href: "/puja-services/vedic-puja/manglik-dosh-nivaran" },
       { label: "Kaal Sarp Dosh Shanti Puja", href: "/puja-services/vedic-puja/kaal-sarp-dosh-nivaran" },
       { label: "Baglamukhi Mata Puja", href: "/puja-services/vedic-puja/baglamukhi-mata-puja" },

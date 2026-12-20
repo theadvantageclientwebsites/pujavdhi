@@ -11,7 +11,7 @@ import AnimateOnScroll from "@/components/ui/AnimateOnScroll";
 const BookingModal = dynamic(() => import("@/components/ui/BookingModal"), { ssr: false });
 
 function fmt(pence: number) {
-  return `£${(pence / 100).toLocaleString("en-GB")}`;
+  return `£${pence / 100}`;
 }
 
 // Adapt a DaanService + selected package into the PujaService shape BookingModal expects

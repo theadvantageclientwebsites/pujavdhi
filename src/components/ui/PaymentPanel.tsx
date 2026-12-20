@@ -121,7 +121,7 @@ function StripeCardForm({
           <p className="text-[11px] text-[#4b5563] mt-0.5">Booked for {formData.date}</p>
         </div>
         <p className="text-[16px] font-bold text-[#FF6A00]">
-          ₹{(service.amount / 100).toLocaleString("en-IN")}
+          ₹{service.amount / 100}
         </p>
       </div>
 
@@ -151,7 +151,7 @@ function StripeCardForm({
         {processing ? (
           <><RiLoader4Line className="animate-spin" /> Processing Payment…</>
         ) : (
-          <><RiLockLine /> Pay ₹{(service.amount / 100).toLocaleString("en-IN")} <RiArrowRightLine /></>
+          <><RiLockLine /> Pay ₹{service.amount / 100} <RiArrowRightLine /></>
         )}
       </button>
 

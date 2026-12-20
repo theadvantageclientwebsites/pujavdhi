@@ -2,7 +2,6 @@ import {
   RiHandHeartLine,
   RiCalendarCheckLine,
   RiSparklingLine,
-  RiCameraLine,
 } from "react-icons/ri";
 import ProcessSteps, { type ProcessStep } from "@/components/ui/ProcessSteps";
 
@@ -20,12 +19,7 @@ const STEPS: ProcessStep[] = [
   {
     icon: <RiSparklingLine />,
     title: "Puja Performed",
-    description: "Our Pandit arrives and performs the Pooja.",
-  },
-  {
-    icon: <RiCameraLine />,
-    title: "Get Proof",
-    description: "Share necessary details for the Pooja.",
+    description: "Our pandit on the given date and time will perform the puja and Yajman can participate.",
   },
 ];
 

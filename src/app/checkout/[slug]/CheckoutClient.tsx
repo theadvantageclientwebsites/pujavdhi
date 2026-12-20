@@ -149,7 +149,7 @@ export default function CheckoutClient({ service }: { service: PujaService }) {
             <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Name:</span> {formData.name}</p>
             <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Service:</span> {service.title}</p>
             <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Date:</span> {formData.date}</p>
-            <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Amount:</span> ₹{(service.amount / 100).toLocaleString("en-IN")}</p>
+            <p className="text-[12px] text-[#4b5563]"><span className="font-semibold">Amount:</span> ₹{service.amount / 100}</p>
           </div>
           {paymentIntent?.id && (
             <p className="text-[11px] text-[#999]">Ref: <span className="font-mono text-[#FF6A00]">{paymentIntent.id}</span></p>

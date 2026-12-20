@@ -81,13 +81,13 @@ export default function PujaDetailClient({ service, prevService, nextService }: 
 
           <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-16 pt-10 pb-14">
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-1 mb-6 text-[13px] flex-wrap" aria-label="Breadcrumb">
+            {/* <nav className="flex items-center gap-1 mb-6 text-[13px] flex-wrap" aria-label="Breadcrumb">
               <Link href="/" className="text-[#FF6A00] font-medium hover:underline">Home</Link>
               <RiArrowRightSLine className="text-[#999]" />
               <Link href="/puja-services/vedic-puja" className="text-[#FF6A00] font-medium hover:underline">Vedic Puja</Link>
               <RiArrowRightSLine className="text-[#999]" />
               <span className="text-[#555] font-medium">{service.title}</span>
-            </nav>
+            </nav> */}
 
             <div className="flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-16">
               {/* LEFT */}
@@ -99,6 +99,24 @@ export default function PujaDetailClient({ service, prevService, nextService }: 
                   </div>
                   <h1 className="text-[28px] sm:text-[32px] lg:text-[38px] font-bold leading-tight text-[#1a1a1a]">{service.title}</h1>
                   <p className="mt-1 text-[13px] font-semibold text-[#FF6A00]">Deity: {service.deity}</p>
+
+                  {/* Price display */}
+                  <div className="mt-4 flex items-center gap-3 flex-wrap">
+                    {service.packages && service.packages.length > 0 ? (
+                      service.packages.map((pkg, i) => (
+                        <div key={i} className="flex flex-col bg-gradient-to-br from-[#FF6A00] to-[#e55f00] rounded-2xl px-5 py-3 shadow-md shadow-[#FF6A00]/20 min-w-[120px]">
+                          <span className="text-white/70 text-[10px] font-bold uppercase tracking-wider leading-tight">{pkg.label}</span>
+                          <span className="text-white text-[22px] font-bold leading-tight">£{pkg.amount / 100}</span>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="flex items-end gap-2 bg-gradient-to-br from-[#FF6A00] to-[#e55f00] rounded-2xl px-6 py-3 shadow-md shadow-[#FF6A00]/20">
+                        <span className="text-white/70 text-[12px] font-semibold leading-none mb-1">From</span>
+                        <span className="text-white text-[28px] font-bold leading-none">£{service.amount / 100}</span>
+                      </div>
+                    )}
+                  </div>
+
                   <div className="mt-4 mb-5">
                     <Image src="/om_icon.png" alt="Om" width={60} height={26} className="object-contain" />
                   </div>
@@ -140,7 +158,7 @@ export default function PujaDetailClient({ service, prevService, nextService }: 
                               <span className="text-[13px] font-semibold text-[#1a1a1a]">{pkg.label}</span>
                             </div>
                             <span className="text-[15px] font-bold text-[#FF6A00] flex-shrink-0">
-                              £{(pkg.amount / 100).toLocaleString("en-GB")}
+                              £{pkg.amount / 100}
                             </span>
                             <input type="radio" className="sr-only" checked={selectedPkg?.label === pkg.label} onChange={() => setSelectedPkg(pkg)} />
                           </label>

@@ -45,7 +45,7 @@ export default function AboutSection() {
 
             <AnimateOnScroll variant="fade-up" delay={120}>
               <p className="text-[14px] font-medium leading-relaxed text-[#4b5563] max-w-[600px] mx-auto lg:mx-0">
-                At Puja at Home, we connect you with experienced and knowledgeable Pandits who follow authentic Vedic rituals with devotion and sincerity.
+                With Pujavdhi, we connect you with experienced and knowledgeable Pandits who follow authentic Vedic rituals with devotion and sincerity.
               </p>
               <p className="mt-4 text-[14px] font-medium leading-relaxed text-[#4b5563] max-w-[480px] mx-auto lg:mx-0">
                 Our mission is to make spiritual ceremonies simple, meaningful, and accessible for every devotee, wherever you are.
