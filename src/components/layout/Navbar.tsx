@@ -20,6 +20,7 @@ export default function Navbar() {
             width={140}
             height={48}
             priority
+            unoptimized
             className="h-12 w-auto object-contain"
           />
         </Link>

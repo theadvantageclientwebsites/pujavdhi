@@ -244,7 +244,6 @@ export const PUJA_SERVICES: PujaService[] = [
       "Legal & dispute resolution: Traditionally used to seek favorable outcomes in court cases, tax investigations, financial disputes, and false accusations",
       "Mental stability and patience during periods of deep uncertainty",
       "Clarity of thought and wise decision-making when multiple challenges arise",
-      "Strengthens resolve and spiritual courage through focused mantra practice",
     ],
     benefitChips: [
       { icon: "RiShieldCheckLine", label: "Protection"       },

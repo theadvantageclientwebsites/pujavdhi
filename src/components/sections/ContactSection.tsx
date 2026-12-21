@@ -23,9 +23,9 @@ const CONTACT_ITEMS = [
   {
     icon: <RiMailLine />,
     label: "Email",
-    value: "info@pujavdhi.com",
+    value: "pujavdhi@gmail.com",
     sub: "Mon–Sat: 9:00 AM – 8:00 PM",
-    href: "mailto:info@pujavdhi.com",
+    href: "https://mail.google.com/mail/?view=cm&to=pujavdhi@gmail.com",
   },
   {
     icon: <RiWhatsappLine />,

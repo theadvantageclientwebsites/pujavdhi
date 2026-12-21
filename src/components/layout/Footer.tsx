@@ -54,6 +54,7 @@ export default function Footer() {
                 alt="Pujavdhi"
                 width={130}
                 height={44}
+                unoptimized
                 className="h-11 w-auto object-contain"
               />
             </Link>
@@ -141,10 +142,10 @@ export default function Footer() {
               <li className="flex items-center gap-3">
                 <RiMailLine className="text-[#FF6A00] text-[17px] flex-shrink-0" />
                 <a
-                  href="mailto:info@pujavdhi.com"
+                  href="https://mail.google.com/mail/?view=cm&to=pujavdhi@gmail.com"
                   className="text-[13px] font-medium text-[#a0a0a0] hover:text-[#FF6A00] transition-colors duration-200"
                 >
-                  info@pujavdhi.com
+                  pujavdhi@gmail.com
                 </a>
               </li>
             </ul>

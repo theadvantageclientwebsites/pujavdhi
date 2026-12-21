@@ -110,8 +110,7 @@ export default function PujaDetailClient({ service, prevService, nextService }: 
                         </div>
                       ))
                     ) : (
-                      <div className="flex items-end gap-2 bg-gradient-to-br from-[#FF6A00] to-[#e55f00] rounded-2xl px-6 py-3 shadow-md shadow-[#FF6A00]/20">
-                        <span className="text-white/70 text-[12px] font-semibold leading-none mb-1">From</span>
+                      <div className="flex items-end gap-1 bg-gradient-to-br from-[#FF6A00] to-[#e55f00] rounded-2xl px-6 py-3 shadow-md shadow-[#FF6A00]/20">
                         <span className="text-white text-[28px] font-bold leading-none">£{service.amount / 100}</span>
                       </div>
                     )}

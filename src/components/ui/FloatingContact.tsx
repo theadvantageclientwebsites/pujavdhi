@@ -16,7 +16,7 @@ const CONTACTS = [
     label: "Email Us",
     color: "#FF6A00",
     glow:  "rgba(255,106,0,0.35)",
-    href:  "mailto:info@pujavdhi.com",
+    href:  "https://mail.google.com/mail/?view=cm&to=pujavdhi@gmail.com",
   },
   {
     icon:  <RiPhoneLine size={26} />,
