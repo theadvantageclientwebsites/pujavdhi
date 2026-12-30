@@ -177,11 +177,11 @@ function StripeForm({
 
 /* ── Input helper ─────────────────────────────────────────────── */
 function Field({
-  icon, label, type = "text", value, onChange, required, placeholder, disabled,
+  icon, label, type = "text", value, onChange, required, placeholder, disabled, min,
 }: {
   icon: React.ReactNode; label: string; type?: string;
   value: string; onChange: (v: string) => void;
-  required?: boolean; placeholder?: string; disabled?: boolean;
+  required?: boolean; placeholder?: string; disabled?: boolean; min?: string;
 }) {
   return (
     <div className="flex flex-col gap-1">
@@ -192,13 +192,20 @@ function Field({
         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#FF6A00] text-[15px]">{icon}</span>
         <input
           type={type} value={value} required={required}
-          placeholder={placeholder} disabled={disabled}
+          placeholder={placeholder} disabled={disabled} min={min}
           onChange={(e) => onChange(e.target.value)}
           className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-[#E8D5C4] bg-white text-[13px] text-[#1a1a1a] placeholder-[#bbb] outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 transition disabled:opacity-50"
         />
       </div>
     </div>
   );
+}
+
+/* ── Min date helper — today + 2 days ───────────────────────── */
+function getMinDate() {
+  const d = new Date();
+  d.setDate(d.getDate() + 2);
+  return d.toISOString().split("T")[0];
 }
 
 /* ── Main modal component ─────────────────────────────────────── */
@@ -314,7 +321,7 @@ export default function BookingModal({
               <Field icon={<RiUserLine />}     label="Full Name"      value={form.name}  onChange={(v) => setForm({ ...form, name: v })}  required placeholder="Your full name"      disabled={step === "submitting"} />
               <Field icon={<RiPhoneLine />}    label="Phone"          value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} required placeholder="+91 XXXXX XXXXX"    disabled={step === "submitting"} />
               <Field icon={<RiMailLine />}     label="Email"          value={form.email} onChange={(v) => setForm({ ...form, email: v })} required type="email" placeholder="you@email.com" disabled={step === "submitting"} />
-              <Field icon={<RiCalendarLine />} label="Preferred Date" value={form.date}  onChange={(v) => setForm({ ...form, date: v })}  required type="date"                       disabled={step === "submitting"} />
+              <Field icon={<RiCalendarLine />} label="Preferred Date" value={form.date}  onChange={(v) => setForm({ ...form, date: v })}  required type="date" min={getMinDate()}                    disabled={step === "submitting"} />
 
               <button
                 type="submit"

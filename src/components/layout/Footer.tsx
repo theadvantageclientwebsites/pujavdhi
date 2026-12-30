@@ -7,6 +7,7 @@ import {
   RiInstagramLine,
   RiYoutubeFill,
   RiTwitterXFill,
+  RiTiktokFill,
 } from "react-icons/ri";
 
 /* ── Data ───────────────────────────────────────────────────── */
@@ -31,10 +32,11 @@ const SERVICES_LINKS = [
 ];
 
 const SOCIAL = [
-  { icon: <RiFacebookFill />,  href: "#", label: "Facebook"  },
-  { icon: <RiInstagramLine />, href: "#", label: "Instagram" },
-  { icon: <RiYoutubeFill />,   href: "#", label: "YouTube"   },
-  { icon: <RiTwitterXFill />,  href: "#", label: "Twitter/X" },
+  { icon: <RiFacebookFill />,  href: "https://www.facebook.com/Pujavdhi",                            label: "Facebook"  },
+  { icon: <RiInstagramLine />, href: "https://www.instagram.com/pujavdhi?evlk=aGljb3k2dW1rejA2",    label: "Instagram" },
+  { icon: <RiYoutubeFill />,   href: "https://www.youtube.com/@Pujavdhi",                            label: "YouTube"   },
+  { icon: <RiTwitterXFill />,  href: "https://x.com/Pujavdhi",                                       label: "Twitter/X" },
+  { icon: <RiTiktokFill />,    href: "https://www.tiktok.com/@pujavdhi?lang=en-GB",                  label: "TikTok"    },
 ];
 
 /* ── Component ───────────────────────────────────────────────── */

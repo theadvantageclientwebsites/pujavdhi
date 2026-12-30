@@ -209,7 +209,7 @@ export default function CheckoutClient({ service }: { service: PujaService }) {
           <InputField icon={<RiUserLine />}     label="Full Name"       name="name"    value={formData.name}    onChange={updateField("name")}    required placeholder="Your full name" />
           <InputField icon={<RiPhoneLine />}    label="Phone"           name="phone"   value={formData.phone}   onChange={updateField("phone")}   required placeholder="+91 XXXXX XXXXX" />
           <InputField icon={<RiMailLine />}     label="Email"           name="email"   value={formData.email}   onChange={updateField("email")}   required type="email" placeholder="you@email.com" />
-          <InputField icon={<RiCalendarLine />} label="Preferred Date"  name="date"    value={formData.date}    onChange={updateField("date")}    required type="date" />
+          <InputField icon={<RiCalendarLine />} label="Preferred Date"  name="date"    value={formData.date}    onChange={updateField("date")}    required type="date" min={(() => { const d = new Date(); d.setDate(d.getDate() + 2); return d.toISOString().split("T")[0]; })()} />
           <div className="flex flex-col gap-1.5">
             <label className="text-[13px] font-semibold text-[#1a1a1a]">Message <span className="text-[#999] font-normal">(optional)</span></label>
             <div className="relative">
