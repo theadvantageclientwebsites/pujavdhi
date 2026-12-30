@@ -32,11 +32,11 @@ const PaymentPanel = dynamic(() => import("@/components/ui/PaymentPanel"), {
 
 /* ── Input helper ───────────────────────────────────────────── */
 function InputField({
-  icon, label, type = "text", name, value, onChange, required, placeholder,
+  icon, label, type = "text", name, value, onChange, required, placeholder, min,
 }: {
   icon: React.ReactNode; label: string; type?: string;
   name: keyof BookingFormData; value: string;
-  onChange: (val: string) => void; required?: boolean; placeholder?: string;
+  onChange: (val: string) => void; required?: boolean; placeholder?: string; min?: string;
 }) {
   return (
     <div className="flex flex-col gap-1.5">
@@ -46,7 +46,7 @@ function InputField({
       <div className="relative">
         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#FF6A00] text-[16px]">{icon}</span>
         <input
-          type={type} name={name} value={value} required={required} placeholder={placeholder}
+          type={type} name={name} value={value} required={required} placeholder={placeholder} min={min}
           onChange={(e) => onChange(e.target.value)}
           className="w-full pl-9 pr-4 py-2.5 rounded-lg border border-[#E8D5C4] bg-white text-[13px] font-medium text-[#1a1a1a] placeholder-[#aaa] outline-none focus:border-[#FF6A00] focus:ring-2 focus:ring-[#FF6A00]/20 transition"
         />
