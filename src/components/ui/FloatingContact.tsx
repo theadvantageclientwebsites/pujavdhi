@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { RiWhatsappLine, RiMailLine, RiPhoneLine, RiMenuLine, RiCloseLine } from "react-icons/ri";
+import { RiWhatsappLine, RiMailLine, RiPhoneLine } from "react-icons/ri";
 
 const CONTACTS = [
   {
@@ -25,12 +24,8 @@ const CONTACTS = [
 ];
 
 export default function FloatingContact() {
-  const [open, setOpen] = useState(false);
-
   return (
     <div className="fixed bottom-6 right-6 z-[9999] flex flex-col items-end gap-3">
-
-      {/* Contact icons — slide up when open */}
       {CONTACTS.map((c, i) => (
         <a
           key={i}
@@ -39,18 +34,12 @@ export default function FloatingContact() {
           rel="noopener noreferrer"
           aria-label={c.label}
           className="group flex items-center gap-2"
-          style={{
-            opacity:    open ? 1 : 0,
-            transform:  open ? "translateY(0) scale(1)" : "translateY(16px) scale(0.8)",
-            transition: `opacity 0.25s ease ${i * 60}ms, transform 0.25s cubic-bezier(0.34,1.4,0.64,1) ${i * 60}ms`,
-            pointerEvents: open ? "auto" : "none",
-          }}
         >
-          {/* Label tooltip */}
-          <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-[#1a1a1a] text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg whitespace-nowrap">
+          {/* Label tooltip on hover */}
+          <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-[#1a1a1a] text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg whitespace-nowrap shadow-md">
             {c.label}
           </span>
-          {/* Icon button */}
+          {/* Icon */}
           <div
             className="w-12 h-12 rounded-full flex items-center justify-center text-white shadow-lg hover:scale-110 transition-transform duration-200 flex-shrink-0"
             style={{ backgroundColor: c.color }}
@@ -59,37 +48,6 @@ export default function FloatingContact() {
           </div>
         </a>
       ))}
-
-      {/* Hamburger / Close toggle */}
-      <button
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Close menu" : "Open contact menu"}
-        className="w-12 h-12 rounded-full bg-[#1a1a1a] text-white flex items-center justify-center shadow-xl hover:bg-[#FF6A00] transition-colors duration-300"
-      >
-        <span
-          style={{
-            display: "inline-flex",
-            transition: "transform 0.3s ease, opacity 0.3s ease",
-            position: "absolute",
-            opacity: open ? 0 : 1,
-            transform: open ? "rotate(90deg) scale(0)" : "rotate(0deg) scale(1)",
-          }}
-        >
-          <RiMenuLine size={22} />
-        </span>
-        <span
-          style={{
-            display: "inline-flex",
-            transition: "transform 0.3s ease, opacity 0.3s ease",
-            position: "absolute",
-            opacity: open ? 1 : 0,
-            transform: open ? "rotate(0deg) scale(1)" : "rotate(-90deg) scale(0)",
-          }}
-        >
-          <RiCloseLine size={22} />
-        </span>
-      </button>
-
     </div>
   );
 }
