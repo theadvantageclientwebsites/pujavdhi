@@ -64,7 +64,7 @@ export default function Footer() {
               Connecting devotees worldwide with experienced Pandits for authentic
               Vedic rituals — from the sacred land of India, to your home.
             </p>
-
+1
             {/* Social icons */}
             <div className="flex items-center gap-3 mt-1">
               {SOCIAL.map((s) => (
